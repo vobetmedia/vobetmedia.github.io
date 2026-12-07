@@ -109,6 +109,22 @@
       "source": "/blog/what-the-90-day-guarantee-covers.html",
       "destination": "/blog/ai-automation-for-d2c-and-b2b-brands.html",
       "permanent": true
+    },
+    {
+      "source": "/agency-backend.html",
+      "destination": "/tab",
+      "permanent": true
+    },
+    {
+      "source": "/agency-backend",
+      "destination": "/tab",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/tab",
+      "destination": "/tab.html"
     }
   ]
 }
