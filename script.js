@@ -124,3 +124,21 @@ if (navWrap) {
     cpl.addEventListener('input', run); rate.addEventListener('input', run); run();
   });
 })();
+
+// The Agency Backend (/tab): inline Cal.com booking (cal.com/kartiksh/audit), loaded when the
+// section comes near the viewport, themed to the Vobet Media palette.
+(() => {
+  const el = document.getElementById('partnerCal');
+  if (!el) return;
+  const load = () => {
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "audit", { origin: "https://app.cal.com" });
+    el.innerHTML = '';
+    Cal.ns.audit("inline", { elementOrSelector: "#partnerCal", calLink: el.dataset.calLink, config: { layout: 'month_view', theme: 'dark', 'metadata[source]': 'agency_backend' } });
+    Cal.ns.audit("ui", { theme: 'dark', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { dark: { 'cal-brand': '#ff4533', 'cal-brand-emphasis': '#ff220e', 'cal-brand-text': '#ffffff', 'cal-bg': '#0d0d0d', 'cal-bg-emphasis': '#171717', 'cal-bg-muted': '#0a0a0a', 'cal-bg-subtle': '#111111', 'cal-border': 'rgba(255,255,255,0.1)', 'cal-border-subtle': 'rgba(255,255,255,0.08)', 'cal-text': '#ffffff', 'cal-text-emphasis': '#ffffff', 'cal-text-muted': 'rgba(255,255,255,0.56)', 'cal-text-subtle': 'rgba(255,255,255,0.56)' } } });
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
+    io.observe(el);
+  } else load();
+})();

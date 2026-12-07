@@ -2701,3 +2701,10 @@ a.blog-card:hover {
 .faq-group:first-child { margin-top: 0; }
 .faq__item p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .faq-group + .faq { margin-top: 0; } .container--narrow .faq { max-width: none; }
+
+/* The Agency Backend: embedded Cal.com booking */
+.partner-cal { max-width: 1040px; min-height: 640px; margin: 0 auto; padding: 8px; border-radius: 24px; background: #0d0d0d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(255,69,51,.08); overflow: hidden; }
+.partner-cal__hint { padding: 80px 0; text-align: center; color: var(--muted); }
+.partner-cal__fallback { margin-top: 16px; text-align: center; font-size: 14px; color: var(--muted); }
+.partner-cal__fallback a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .partner-cal { padding: 4px; border-radius: 16px; min-height: 560px; } }
