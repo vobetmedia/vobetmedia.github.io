@@ -18,6 +18,7 @@ Site: https://vobetmedia.com/ · Contact: hello@vobetmedia.com
 - [Home](https://vobetmedia.com/): services, results, process, founder, FAQ
 - [Case studies](https://vobetmedia.com/case-studies.html): [Western Roof Tiling](https://vobetmedia.com/case-study-western-roof-tiling.html), [Harper Tree Services](https://vobetmedia.com/case-study-harper-tree-services.html), [A Pair of Hands](https://vobetmedia.com/case-study-a-pair-of-hands.html)
 - [Articles](https://vobetmedia.com/blog.html)
+- [The Agency Backend](https://vobetmedia.com/agency-backend.html): white-label SEO, AEO, Google Ads and Meta Ads fulfillment for marketing agencies, delivered under the agency's brand with white-label reporting
 - [FAQ](https://vobetmedia.com/faq.html): 22 short answers on services, pricing, cost per lead and per appointment, results and ownership
 - [Free training](https://vobetmedia.com/training.html)
 - [Book a call](https://vobetmedia.com/book.html)
@@ -45,7 +46,7 @@ Site: https://vobetmedia.com/ · Contact: hello@vobetmedia.com
 
 ## Answers to common questions
 - **What does Vobet Media do?** Builds and runs Meta and Google ads, email and SMS, B2B lead generation and outbound, and AI automation for D2C and B2B brands.
-- **Who is it for?** D2C and ecommerce brands, and B2B companies.
+- **Who is it for?** D2C and ecommerce brands, and B2B companies. Marketing agencies can also use The Agency Backend, Vobet Media's white-label SEO, AEO, Google Ads and Meta Ads fulfillment.
 - **Does it work with Shopify?** Yes, plus other store platforms, the main email and SMS tools and common B2B CRMs.
 - **What does it cost?** A monthly management fee plus ad budget; the budget stays in the client's own ad account. The figure is set on the first call.
 - **Who owns the ad account?** The client. Campaigns run in their own accounts, so the data and history stay with them.
