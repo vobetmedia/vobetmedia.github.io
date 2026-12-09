@@ -1,0 +1,175 @@
+/* Vobet Media motion layer. Pairs with /motion.js.
+   Hidden initial states are scoped under html.motion-ready (added by motion.js),
+   so everything stays visible if JS fails. Layout defaults use :where() so
+   home.css / theme.css can override them freely. */
+
+:root {
+  --mo-ease-word: cubic-bezier(.25, 0, .05, 1);   /* fitted to reference word reveal (~500ms) */
+  --mo-ease-block: cubic-bezier(.25, 0, .2, 1);   /* fitted to reference card/section rise (~800ms) */
+  --mo-ease-fade: cubic-bezier(.1, 0, .15, 1);    /* fitted to reference paragraph fade (~850ms) */
+  --mo-ease-step: cubic-bezier(.15, 0, .25, 1);   /* fitted to reference step accordion (~550ms) */
+  --mo-ease-slide: cubic-bezier(.65, 0, .2, 1);
+  --mo-word-rise: 16px;
+  --mo-word-blur: 4px;
+  --mo-rise: 40px;
+}
+
+/* ---------- 1. [data-words] ---------- */
+.mw { display: inline-block; }
+html.motion-ready [data-words]:not([data-words-ready]) { opacity: 0; }
+html.motion-ready [data-words] .mw {
+  opacity: .001;
+  transform: translate3d(0, var(--mo-word-rise), 0);
+  filter: blur(var(--mo-word-blur));
+  transition:
+    opacity .5s var(--mo-ease-word),
+    transform .5s var(--mo-ease-word),
+    filter .5s var(--mo-ease-word);
+  transition-delay: calc(var(--d0, 0ms) + var(--i, 0) * var(--stagger, 50ms));
+}
+html.motion-ready [data-words].is-in .mw { opacity: 1; transform: none; filter: none; }
+html.motion-ready [data-words].is-done .mw { transition: none; will-change: auto; }
+
+/* ---------- 2. [data-reveal] ---------- */
+html.motion-ready [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, var(--mo-rise), 0);
+}
+html.motion-ready [data-reveal].is-in:not(.is-done) {
+  transition:
+    opacity .8s var(--mo-ease-block) var(--rd, 0ms),
+    transform .8s var(--mo-ease-block) var(--rd, 0ms);
+}
+/* body copy: opacity only, like the reference paragraphs */
+html.motion-ready p[data-reveal]:not(.is-in),
+html.motion-ready [data-reveal="fade"]:not(.is-in) { transform: none; }
+html.motion-ready p[data-reveal].is-in:not(.is-done),
+html.motion-ready [data-reveal="fade"].is-in:not(.is-done) {
+  transition: opacity .85s var(--mo-ease-fade) var(--rd, 0ms);
+}
+/* dark sections: the panel fades in over the light page (reads grey -> ink) while rising */
+html.motion-ready [data-reveal="dim"]:not(.is-in) { opacity: 0; transform: translate3d(0, var(--mo-rise), 0); }
+
+/* ---------- 3. [data-count] ---------- */
+[data-count].is-counting { display: inline-block; font-variant-numeric: tabular-nums; }
+
+/* ---------- 4. Marquee ---------- */
+.lb-marquee { overflow: hidden; }
+.lb-marquee__track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: mo-marquee var(--marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+:where(.lb-marquee__track) > * { flex-shrink: 0; }
+.lb-marquee:hover .lb-marquee__track,
+.lb-marquee:focus-within .lb-marquee__track { animation-play-state: paused; }
+@keyframes mo-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(var(--mq-shift, -50%), 0, 0); }
+}
+
+/* ---------- 5. Hero gradient blocks ----------
+   Uses the individual `scale` property (not `transform`) so it never fights
+   home.css. Only scales <= 1 from the column's outer edge, so blocks stay
+   inside their column. Intro: blocks grow out from the edge, then drift. */
+.lb-hero__blocks .lb-block {
+  transform-origin: 0 50%;
+  --bd: 0s;
+  --bt: 7s;
+  --s1: .72;
+  --s2: .9;
+  animation:
+    mo-block-in .9s var(--mo-ease-block) var(--bd) both,
+    mo-block-drift var(--bt) ease-in-out calc(var(--bd) + .9s) infinite alternate;
+}
+.lb-hero__blocks--r .lb-block { transform-origin: 100% 50%; }
+.lb-hero__blocks .lb-block:nth-child(8n+1) { --bd: .10s; --bt: 6.2s; --s1: .68; --s2: .92; }
+.lb-hero__blocks .lb-block:nth-child(8n+2) { --bd: .16s; --bt: 7.4s; --s1: .86; --s2: .6; }
+.lb-hero__blocks .lb-block:nth-child(8n+3) { --bd: .22s; --bt: 5.6s; --s1: .55; --s2: .8; }
+.lb-hero__blocks .lb-block:nth-child(8n+4) { --bd: .28s; --bt: 8.2s; --s1: .9;  --s2: .7; }
+.lb-hero__blocks .lb-block:nth-child(8n+5) { --bd: .34s; --bt: 6.8s; --s1: .62; --s2: .95; }
+.lb-hero__blocks .lb-block:nth-child(8n+6) { --bd: .40s; --bt: 7.8s; --s1: .8;  --s2: .58; }
+.lb-hero__blocks .lb-block:nth-child(8n+7) { --bd: .46s; --bt: 5.9s; --s1: .7;  --s2: .88; }
+.lb-hero__blocks .lb-block:nth-child(8n+8) { --bd: .52s; --bt: 7.1s; --s1: .93; --s2: .66; }
+.lb-hero__blocks--r .lb-block:nth-child(odd) { --bt: 6.6s; }
+@keyframes mo-block-in {
+  from { scale: 0 1; opacity: 0; }
+  40%  { opacity: 1; }
+  to   { scale: 1 1; opacity: 1; }
+}
+@keyframes mo-block-drift {
+  0%   { scale: 1 1; }
+  35%  { scale: var(--s1) 1; }
+  70%  { scale: var(--s2) 1; }
+  100% { scale: calc((var(--s1) + 1) / 2) 1; }
+}
+
+/* ---------- 6. Services nav ---------- */
+:where(.lb-svc__nav a) { transition: color .3s ease, background-color .3s ease; }
+
+/* ---------- 7. Approach steps ---------- */
+@media (min-width: 900px) {
+  :where(.lb-steps) { display: flex; }
+  .lb-steps > .lb-step {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex-grow .55s var(--mo-ease-step);
+  }
+  .lb-steps > .lb-step.is-open { flex-grow: 5.9; cursor: default; }
+  /* body keeps a fixed measure so text never re-wraps while the column grows */
+  .lb-steps > .lb-step .lb-step__body {
+    min-width: min(26rem, 46vw);
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .lb-steps > .lb-step.is-open .lb-step__body {
+    opacity: 1;
+    transform: none;
+    transition: opacity .5s var(--mo-ease-fade) .22s, transform .5s var(--mo-ease-block) .22s;
+  }
+}
+@media (max-width: 899.98px) {
+  :where(.lb-steps) { display: flex; flex-direction: column; }
+  .lb-steps > .lb-step { flex: none; }
+  .lb-steps > .lb-step .lb-step__body { opacity: 1; transform: none; }
+}
+
+/* ---------- 8. Case carousel ---------- */
+.lb-cases__viewport { overflow: hidden; touch-action: pan-y; }
+:where(.lb-cases__track) { display: flex; }
+:where(.lb-cases__track > .lb-case) { flex: 0 0 100%; min-width: 0; }
+.lb-cases__track {
+  transition: transform .7s var(--mo-ease-slide);
+  will-change: transform;
+}
+.lb-cases__track.is-dragging { transition: none; }
+[data-cases-prev]:disabled, [data-cases-next]:disabled { opacity: .35; cursor: default; }
+
+/* ---------- 9. FAQ ---------- */
+/* home.css draws the "+" (summary::after or .lb-faq__icon); we rotate it to an "x". */
+.lb-faq__item > summary::after,
+.lb-faq__item .lb-faq__icon { transition: transform .4s var(--mo-ease-block); }
+.lb-faq__item[open]:not(.is-closing) > summary::after,
+.lb-faq__item[open]:not(.is-closing) .lb-faq__icon { transform: rotate(45deg); }
+.lb-faq__item .lb-faq__a { transition: opacity .35s ease .05s; }
+.lb-faq__item.is-closing .lb-faq__a { opacity: 0; transition-delay: 0s; }
+
+/* ---------- 10. Reduced motion: final state, no animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-words] .mw,
+  html.motion-ready [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .lb-marquee__track { animation: none; transform: none; }
+  .lb-hero__blocks .lb-block { animation: none; scale: none; opacity: 1; }
+  .lb-steps > .lb-step,
+  .lb-steps > .lb-step .lb-step__body,
+  .lb-cases__track,
+  .lb-faq__item > summary::after,
+  .lb-faq__item .lb-faq__icon,
+  .lb-faq__item .lb-faq__a,
+  :where(.lb-svc__nav a) { transition: none !important; }
+}

@@ -34,304 +34,444 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/satoshi-500.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/schibsted-grotesk-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=20261207c" />
+  <link rel="stylesheet" href="/theme.css?v=20261209a" />
+  <link rel="stylesheet" href="/motion.css?v=20261209a" />
+  <link rel="stylesheet" href="/home.css?v=20261209a" />
 </head>
-<body>
+<body class="lb-page lb-page--home">
 
-  <!-- ══════════ NAV ══════════ -->
-  <header class="nav-wrap">
-    <nav class="nav" data-appear>
-      <a href="#" class="nav__logo" aria-label="Vobet Media — home"><span class="nav__logo-mark" aria-hidden="true"><svg viewBox="352 352 386 386" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M387 387 545 685 703 387" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav__logo-text"><span class="nav__logo-name">Vobet</span><span class="nav__logo-sub">Media</span></span></a>
-      <div class="nav__links" id="navLinks">
-        <a href="#how-it-works">How It Works</a>
-        <a href="#results">Results</a>
-        <a href="case-studies.html">Case Studies</a>
-        <a href="blog.html">Articles</a>
-        <a href="/tab">The Agency Backend</a>
-      </div>
-      <div class="nav__cta">
-        <a href="book.html" class="btn btn--primary">Book a call</a>
-      </div>
-      <button class="nav__burger" id="navBurger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
-  </header>
+<header class="lb-header">
+  <nav class="lb-nav">
+    <a href="/" class="lb-logo" aria-label="Vobet Media home"><svg class="lb-logo__mark" viewBox="352 352 386 386" fill="none" aria-hidden="true"><path d="M387 387 545 685 703 387" stroke="#181A1B" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span>vobet media</span></a>
+    <div class="lb-nav__links" id="navLinks">
+      <a href="/#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/case-studies.html">Case studies</a>
+      <a href="/blog.html">Articles</a>
+      <a href="/tab">The Agency Backend</a>
+      <a href="/book.html" class="lb-btn lb-btn--dark lb-nav__menu-cta">Book a free call</a>
+    </div>
+    <a href="/book.html" class="lb-btn lb-btn--dark lb-nav__cta">Book a free call</a>
+    <button class="lb-burger" id="navBurger" aria-label="Open menu"><span></span><span></span></button>
+  </nav>
+</header>
 
-  <main>
+<main class="lb-home">
 
-    <!-- ══════════ HERO ══════════ -->
-    <section class="hero">
-      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="container hero__inner">
-        <div class="hero__kicker"><span class="hero__stars" aria-hidden="true">★★★★★</span><span>A growth partner for D2C and B2B brands</span></div>
-        <h1>Ads and systems that <em>scale</em> brands.</h1>
-        <p class="hero__sub">
-          Meta and Google ads, email and SMS, B2B lead generation, and the AI that runs it all.<br>
-          Built for D2C and B2B brands that want to work <em>on</em> the business.
-        </p>
-        <div class="hero__actions">
-          <a href="book.html" class="btn btn--primary btn--lg">Book a call</a>
-          <a href="case-studies.html" class="btn btn--ghost btn--lg">See Our Work</a>
-        </div>
-        <div class="hero__trust">
-          <p>Ads in your own account · <strong>D2C &amp; B2B</strong></p>
-        </div>
-      </div>
-    </section>
+  <!-- ══════════ HERO ══════════ -->
+  <section class="lb-hero" aria-labelledby="hero-title">
+    <div class="lb-hero__blocks lb-hero__blocks--l" aria-hidden="true">
+      <span class="lb-block lb-g-lav"></span><span class="lb-block lb-g-mauve"></span><span class="lb-block lb-g-coral"></span><span class="lb-block lb-g-purple"></span><span class="lb-block lb-g-coral"></span><span class="lb-block lb-g-violet"></span><span class="lb-block lb-g-peach"></span><span class="lb-block lb-g-sunset"></span>
+    </div>
+    <div class="lb-hero__content">
+      <span class="lb-pill">A growth partner for D2C and B2B brands</span>
+      <h1 id="hero-title" class="lb-hero__title" data-words>Ads and systems that scale brands.</h1>
+      <p class="lb-hero__sub" data-words>Meta and Google ads, email and SMS, B2B lead generation, and the AI that runs it all.</p>
+      <a href="/book.html" class="lb-btn lb-btn--dark lb-hero__cta">Book a free call</a>
+    </div>
+    <div class="lb-hero__blocks lb-hero__blocks--r" aria-hidden="true">
+      <span class="lb-block lb-g-rose"></span><span class="lb-block lb-g-peach"></span><span class="lb-block lb-g-violet"></span><span class="lb-block lb-g-coral"></span><span class="lb-block lb-g-purple"></span><span class="lb-block lb-g-coral"></span><span class="lb-block lb-g-dusk"></span><span class="lb-block lb-g-lav"></span>
+    </div>
+  </section>
 
-    <!-- ══════════ RESULTS ══════════ -->
-    <section class="section" id="results">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow reveal">Results</div>
-          <h2 class="reveal">Real accounts. Real <em>screenshots.</em></h2>
-          <p class="reveal">Real client accounts, unedited screenshots. Every result below links to the Meta Ads Manager screenshot from the client's account.</p>
-        </div>
-        <div class="results-grid">
-          <a href="case-study-western-roof-tiling.html" class="result-card result-card--shot reveal">
-            <div class="cs-card__shot"><img loading="lazy" decoding="async" src="assets/cs-western-roof-tiling.webp" alt="Meta Ads Manager screenshot for Western Roof Tiling" /></div>
-            <h3>Western Roof Tiling</h3>
-            <div class="result-card__meta">Roof tiling · 2 campaigns</div>
-            <p>Two Meta lead campaigns, 133 form leads. The best one ran at $21.44 per lead.</p>
-            <div class="result-card__stats"><span>133 leads</span><span>$25.19 blended CPL</span><span>$3,350.79 spent</span></div>
-            <span class="result-card__link">See the proof →</span>
-          </a>
-          <a href="case-study-harper-tree-services.html" class="result-card result-card--shot reveal">
-            <div class="cs-card__shot"><img loading="lazy" decoding="async" src="assets/cs-harper-tree-services.webp" alt="Meta Ads Manager screenshot for Harper Tree Services" /></div>
-            <h3>Harper Tree Services</h3>
-            <div class="result-card__meta">Tree services · 6 weeks</div>
-            <p>One campaign on £5 a day: 55 form leads for £202.32 in six weeks.</p>
-            <div class="result-card__stats"><span>55 leads</span><span>£3.68 per lead</span><span>£202.32 spent</span></div>
-            <span class="result-card__link">See the proof →</span>
-          </a>
-          <a href="case-study-a-pair-of-hands.html" class="result-card result-card--shot reveal">
-            <div class="cs-card__shot"><img loading="lazy" decoding="async" src="assets/cs-a-pair-of-hands.webp" alt="Meta Ads Manager screenshot for A Pair of Hands" /></div>
-            <h3>A Pair of Hands</h3>
-            <div class="result-card__meta">Service business · 4 months</div>
-            <p>The New Leads campaign brought in 126 form leads from May to September 2026.</p>
-            <div class="result-card__stats"><span>126 leads</span><span>$29.24 per lead</span><span>$3,684.28 spent</span></div>
-            <span class="result-card__link">See the proof →</span>
-          </a>
-        </div>
-        <div class="results-more reveal">
-          <a href="case-studies.html" class="btn btn--ghost">See all case studies →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ SERVICES ══════════ -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow reveal">Services</div>
-          <h2 class="reveal">How can we help <em>you?</em></h2>
-          <p class="reveal">Growth for D2C brands, pipeline for B2B companies, and the AI automation that ties both together.</p>
-        </div>
-        <div class="bento">
-          <div class="bento__card reveal">
-            <span class="card-glow" aria-hidden="true"></span>
-            <h3>Meta &amp; Google Ads</h3>
-            <p>For D2C brands: prospecting, retargeting and Shopping campaigns built around profitable new customers, with creative you approve before it goes live.</p>
-          </div>
-          <div class="bento__card reveal">
-            <span class="card-glow card-glow--right" aria-hidden="true"></span>
-            <h3>Email &amp; SMS</h3>
-            <p>For D2C brands: welcome, abandoned cart, post-purchase and win-back flows, plus weekly campaigns that turn one-time buyers into repeat customers.</p>
-          </div>
-          <div class="bento__card reveal">
-            <span class="card-glow" aria-hidden="true"></span>
-            <h3>B2B Lead Gen &amp; Outbound</h3>
-            <p>For B2B companies: LinkedIn, Meta and Google lead generation plus outbound that books qualified meetings straight into your sales team's calendar.</p>
-          </div>
-          <div class="bento__card reveal">
-            <span class="card-glow card-glow--right" aria-hidden="true"></span>
-            <h3>AI Automation</h3>
-            <p>For both: AI that qualifies and follows up with every lead in minutes, CRM workflows that run themselves, and reporting you can actually read.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ PROCESS ══════════ -->
-    <section class="section" id="how-it-works">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow reveal">Process</div>
-          <h2 class="reveal">How a growth system gets <em>built.</em></h2>
-          <p class="reveal">From first audit to a system that brings in customers and meetings every week, set up once and improved every week.</p>
-        </div>
-        <div class="process">
-          <div class="process__step reveal">
-            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><path d="M34 34l12 12"/><path class="accent" d="M18 24h12M24 18v12"/></svg></div>
-            <h4>Audit &amp; Growth Plan</h4>
-            <p>We dig into your offer, margins, funnel, past campaigns and data, then map the channels, budgets and system we will build.</p>
-            <ul>
-              <li>Funnel &amp; data audit</li>
-              <li>Channel opportunity map</li>
-              <li>90-day growth roadmap</li>
-            </ul>
-          </div>
-          <div class="process__step reveal">
-            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="40" height="32" rx="4"/><path d="M8 22h40"/><circle class="accent" cx="16" cy="17" r="1.5"/><path d="M16 30h14M16 36h20"/></svg></div>
-            <h4>Build the Engine</h4>
-            <p>Ad accounts, creative, landing pages, email and SMS flows, lead forms, tracking and automations, all built and connected before launch.</p>
-            <ul>
-              <li>Creative &amp; landing pages</li>
-              <li>Email/SMS flows &amp; lead forms</li>
-              <li>Tracking &amp; AI automations</li>
-            </ul>
-          </div>
-          <div class="process__step reveal">
-            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8c8 6 12 14 12 24l-6 6H22l-6-6c0-10 4-18 12-24z"/><circle class="accent" cx="28" cy="24" r="4"/><path d="M22 38l-4 10M34 38l4 10"/></svg></div>
-            <h4>Launch &amp; Generate Demand</h4>
-            <p>Campaigns go live across Meta, Google and LinkedIn. Every visitor, lead and cart is captured in a way the system can act on straight away.</p>
-            <ul>
-              <li>Campaigns live on every channel</li>
-              <li>Leads and carts captured instantly</li>
-              <li>First data within days</li>
-            </ul>
-          </div>
-          <div class="process__step reveal">
-            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h36v22H24l-10 8v-8h-4z"/><path class="accent" d="M20 25h16"/></svg></div>
-            <h4>Nurture &amp; Qualify</h4>
-            <p>Email, SMS and AI follow-up respond instantly, qualify B2B leads and bring D2C shoppers back, so your team only spends time on buyers.</p>
-            <ul>
-              <li>Instant AI first response</li>
-              <li>Leads qualified automatically</li>
-              <li>Meetings and orders, not just clicks</li>
-            </ul>
-          </div>
-          <div class="process__step reveal">
-            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 44h40"/><path d="M12 36l10-10 8 6 14-16"/><path class="accent" d="M36 16h8v8"/></svg></div>
-            <h4>Scale What Works</h4>
-            <p>Weekly optimisation across creative, audiences, offers and flows. Winning angles get more budget; everything else gets cut. You see all of it.</p>
-            <ul>
-              <li>Weekly creative testing</li>
-              <li>Budget moved to winners</li>
-              <li>Transparent live reporting</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ FOUNDER ══════════ -->
-    <section class="section" id="founder">
-      <div class="container">
-        <div class="founder">
-          <figure class="founder__photo reveal">
-            <img loading="lazy" decoding="async" src="assets/founder-kartik-sharma.webp?v=2" alt="Kartik Sharma, founder of Vobet Media" width="720" height="900" />
-          </figure>
-          <div class="founder__body">
-            <div class="eyebrow reveal">Meet the founder</div>
-            <h2 class="reveal">Helping brands grow online with AI, sales and <em>marketing.</em></h2>
-            <p class="reveal"><strong>Kartik Sharma</strong> founded Vobet Media to do one thing: help brands grow online by joining up AI, sales and marketing. He has spent four years in digital marketing, starting at thirteen, and he is 17 today.</p>
-            <p class="reveal">He works with founders and marketing teams at D2C and B2B brands who want more customers without more chaos: campaigns that reach the right people, follow-up that never lets a lead or a cart go cold, and a clear view of what every pound and dollar is doing.</p>
-            <p class="reveal">His approach: ads that bring in the right buyers, email, SMS and AI follow-up that answer them in minutes, and a sales process that turns attention into orders and meetings, all inside accounts the client owns.</p>
-            <div class="founder__stats reveal">
-              <div><strong>4 years</strong><span>in digital marketing</span></div>
-              <div><strong>AI · Sales · Marketing</strong><span>under one roof</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ FAQ ══════════ -->
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow reveal">FAQ</div>
-          <h2 class="reveal">The questions we get asked <em>most.</em></h2>
-        </div>
-        <div class="faq">
-          <details class="faq__item reveal">
-            <summary>How long before we see anything?</summary>
-            <p>The build takes roughly two weeks: offer, creative, landing pages, tracking, email and SMS flows, and the follow-up system. Campaigns usually go live in week two or three, and the first data arrives within days of launch. We then improve it every week.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>What does it cost?</summary>
-            <p>A monthly management fee plus your ad budget, which stays in your own account. The right budget depends on your margins, your average order value or deal size, and how fast you want to grow, so we set both together on the call before you commit to anything.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Who writes the ads?</summary>
-            <p>We do: every ad, landing page, email, SMS and automation. You approve each ad before it goes live, so nothing runs under your name that you have not seen.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>What do you need from us?</summary>
-            <p>Access to your ad accounts, store or CRM, and email/SMS platform, quick turnaround on approvals, and for B2B someone on your side who takes the meetings we book. Everything else sits with us.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Who do you work with?</summary>
-            <p>D2C and ecommerce brands that want profitable new customers and more repeat orders, and B2B companies that want a steady pipeline of qualified meetings. If your numbers do not support paid growth yet, we will say so on the call rather than take you on.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Do you work with Shopify?</summary>
-            <p>Yes. We work with Shopify and other store platforms, the main email and SMS tools, and the common B2B CRMs. If you already have a stack, we build on it rather than replace it.</p>
-          </details>
-        </div>
-        <div class="results-more reveal"><a href="faq.html" class="btn btn--ghost">More questions →</a></div>
-      </div>
-    </section>
-
-    <!-- ══════════ CTA ══════════ -->
-    <section class="cta-band" id="book">
-      <div class="cta-band__inner reveal">
-        <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
-        <h2>Where is your growth <em>leaking?</em></h2>
-        <p>Book a call and we will review your ads, your funnel, your email and SMS, and your follow-up, and show you where customers and meetings are slipping away.</p>
-        <a href="book.html" class="btn btn--primary btn--lg">Book a call</a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ══════════ FOOTER ══════════ -->
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <a href="#" class="nav__logo" aria-label="Vobet Media — home"><span class="nav__logo-mark" aria-hidden="true"><svg viewBox="352 352 386 386" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M387 387 545 685 703 387" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav__logo-text"><span class="nav__logo-name">Vobet</span><span class="nav__logo-sub">Media</span></span></a>
-        <p>Ads, email &amp; SMS, B2B lead gen and AI automation, built for D2C and B2B brands.</p>
-        <p class="footer__contact">
-          <a href="mailto:hello@vobetmedia.com">hello@vobetmedia.com</a>
-        </p>
-      </div>
-      <div class="footer__col">
-        <h4>Pages</h4>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#results">Results</a>
-        <a href="case-studies.html">Case Studies</a>
-        <a href="blog.html">Articles</a>
-        <a href="faq.html">FAQ</a>
-        <a href="/tab">The Agency Backend</a>
-      </div>
-      <div class="footer__col">
-        <h4>Work with us</h4>
-        <a href="book.html">Book a call</a>
-        <a href="onboarding/">Client Onboarding</a>
-        <a href="training.html">Free Training</a>
-      </div>
-      <div class="footer__col">
-        <h4>Information</h4>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
-        <a href="sitemap.html">Sitemap</a>
+  <!-- ══════════ TOOLS MARQUEE ══════════ -->
+  <div class="lb-tools" aria-label="Platforms we work in">
+    <div class="lb-marquee">
+      <div class="lb-marquee__track">
+        <ul class="lb-marquee__group">
+          <li><i class="lb-ico lb-ico--ring" aria-hidden="true"></i>Meta</li>
+          <li><i class="lb-ico lb-ico--quad" aria-hidden="true"></i>Google Ads</li>
+          <li><i class="lb-ico lb-ico--bag" aria-hidden="true"></i>Shopify</li>
+          <li><i class="lb-ico lb-ico--flag" aria-hidden="true"></i>Klaviyo</li>
+          <li><i class="lb-ico lb-ico--hub" aria-hidden="true"></i>HubSpot</li>
+          <li><i class="lb-ico lb-ico--sq" aria-hidden="true"></i>LinkedIn</li>
+          <li><i class="lb-ico lb-ico--bubble" aria-hidden="true"></i>WooCommerce</li>
+          <li><i class="lb-ico lb-ico--cloud" aria-hidden="true"></i>Salesforce</li>
+        </ul>
+        <ul class="lb-marquee__group" aria-hidden="true">
+          <li><i class="lb-ico lb-ico--ring"></i>Meta</li>
+          <li><i class="lb-ico lb-ico--quad"></i>Google Ads</li>
+          <li><i class="lb-ico lb-ico--bag"></i>Shopify</li>
+          <li><i class="lb-ico lb-ico--flag"></i>Klaviyo</li>
+          <li><i class="lb-ico lb-ico--hub"></i>HubSpot</li>
+          <li><i class="lb-ico lb-ico--sq"></i>LinkedIn</li>
+          <li><i class="lb-ico lb-ico--bubble"></i>WooCommerce</li>
+          <li><i class="lb-ico lb-ico--cloud"></i>Salesforce</li>
+        </ul>
       </div>
     </div>
-    <div class="container footer__bottom">
-      <span>© Vobet Media 2026</span>
+  </div>
+
+  <!-- ══════════ WHY ══════════ -->
+  <section class="lb-why lb-section" aria-labelledby="why-title">
+    <div class="lb-wrap lb-center">
+      <span class="lb-pill">Why Vobet Media</span>
+      <h2 id="why-title" class="lb-statement" data-words>Growth should give your brand more customers, more clarity, and more room to do meaningful work.</h2>
+    </div>
+    <div class="lb-why__cards">
+      <article class="lb-why__card lb-why__card--dark" data-reveal>
+        <div class="lb-why__art lb-grain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h3 class="lb-h5">Built with you, not around you.</h3>
+        <p>You approve every ad before it goes live.</p>
+      </article>
+      <article class="lb-why__card" data-reveal data-reveal-delay="120">
+        <svg class="lb-why__venn" viewBox="0 0 142 92" fill="none" aria-hidden="true">
+          <defs><clipPath id="vennClip"><circle cx="46" cy="46" r="44"/></clipPath><clipPath id="vennClip2"><circle cx="96" cy="46" r="44"/></clipPath></defs>
+          <g clip-path="url(#vennClip)"><g clip-path="url(#vennClip2)" stroke="#181A1B" stroke-width="1.4">
+            <path d="M50 12h44M50 18h44M50 24h44M50 30h44M50 36h44M50 42h44M50 48h44M50 54h44M50 60h44M50 66h44M50 72h44M50 78h44"/>
+          </g></g>
+          <circle cx="46" cy="46" r="44" stroke="#181A1B" stroke-width="1.6"/>
+          <circle cx="96" cy="46" r="44" stroke="#181A1B" stroke-width="1.6"/>
+        </svg>
+        <h3 class="lb-h5">Results before buzzwords.</h3>
+        <p>Every number we publish comes from a real ad account.</p>
+      </article>
+    </div>
+    <p class="lb-why__note" data-reveal>You didn&rsquo;t build a brand to chase leads, copy data, or answer the same question twice. We turn those bottlenecks into connected systems, so your team can get back to what it does best.</p>
+  </section>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section class="lb-about" id="about" aria-labelledby="about-title">
+    <div class="lb-about__panel">
+      <div class="lb-about__top">
+        <span class="lb-pill">About us</span>
+        <h2 id="about-title" class="lb-statement" data-words>A founder-led team that works inside your accounts, not around them.</h2>
+      </div>
+      <div class="lb-about__body">
+        <div class="lb-about__text">
+          <p data-reveal>Vobet Media is a growth partner for D2C and B2B brands, founded by Kartik Sharma, who started in digital marketing at 13. We learn how your brand works before we build anything, then set up systems that fit the tools you already use.</p>
+          <a href="/blog/the-vobet-media-story.html" class="lb-link">More about us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <figure class="lb-about__photo" data-reveal>
+          <img src="assets/founder-kartik-sharma.webp?v=2" alt="Kartik Sharma, founder of Vobet Media" width="720" height="900" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+    <div class="lb-stats">
+      <div class="lb-stat" data-reveal>
+        <p class="lb-stat__num"><span data-count="4">4</span><small>yrs</small></p>
+        <svg class="lb-stat__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <p class="lb-stat__label">in digital marketing</p>
+      </div>
+      <div class="lb-stat" data-reveal data-reveal-delay="100">
+        <p class="lb-stat__num"><span>24/7</span></p>
+        <svg class="lb-stat__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <p class="lb-stat__label">AI follow-up on every lead</p>
+      </div>
+      <div class="lb-stat" data-reveal data-reveal-delay="200">
+        <p class="lb-stat__num"><span data-count="100">100</span><small>%</small></p>
+        <svg class="lb-stat__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21M18 12v3.5M15 12v2.5"/></svg>
+        <p class="lb-stat__label">of ads in your own accounts</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SERVICES ══════════ -->
+  <section class="lb-services lb-section" id="services" aria-labelledby="services-title">
+    <div class="lb-wrap lb-center lb-head">
+      <span class="lb-pill">Services</span>
+      <h2 id="services-title" class="lb-h2" data-words>Built for your brand. Ready for your growth.</h2>
+      <p class="lb-sub" data-reveal>A clear plan, connected systems, and the confidence to make them part of everyday work.</p>
+    </div>
+    <div class="lb-svc">
+      <nav class="lb-svc__nav" aria-label="Services">
+        <a href="#svc-ads" data-target="#svc-ads" class="is-active">Meta &amp; Google Ads</a>
+        <a href="#svc-email" data-target="#svc-email">Email &amp; SMS</a>
+        <a href="#svc-b2b" data-target="#svc-b2b">B2B Lead Gen</a>
+        <a href="#svc-ai" data-target="#svc-ai">AI Automation</a>
+      </nav>
+      <div class="lb-svc__cards">
+        <article class="lb-svc__card" id="svc-ads" data-reveal>
+          <div class="lb-svc__text">
+            <h3 class="lb-h5">Ads that pay back, not just get clicks.</h3>
+            <p>Prospecting, retargeting and Shopping campaigns on Meta and Google, built around profitable new customers, with creative you approve before it goes live.</p>
+            <ul class="lb-tags"><li>Meta Ads</li><li>Google Shopping</li><li>Creative testing</li></ul>
+            <a href="/blog/meta-ads-for-d2c-brands.html" class="lb-link">Explore Meta &amp; Google ads <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="lb-art lb-art--grid" aria-hidden="true">
+            <span class="lb-art__tile t1"></span><span class="lb-art__tile t2"></span><span class="lb-art__tile t3"></span><span class="lb-art__tile t4"></span>
+            <span class="lb-art__core lb-grain"><i></i><i></i><i></i><i></i></span>
+            <span class="lb-art__plus p1"></span><span class="lb-art__plus p2"></span><span class="lb-art__plus p3"></span><span class="lb-art__plus p4"></span><span class="lb-art__plus p5"></span><span class="lb-art__plus p6"></span><span class="lb-art__plus p7"></span><span class="lb-art__plus p8"></span><span class="lb-art__plus p9"></span>
+          </div>
+        </article>
+        <article class="lb-svc__card" id="svc-email" data-reveal>
+          <div class="lb-svc__text">
+            <h3 class="lb-h5">First order in. Repeat orders on autopilot.</h3>
+            <p>Welcome, abandoned cart, post-purchase and win-back flows, plus weekly campaigns that turn one-time buyers into repeat customers.</p>
+            <ul class="lb-tags"><li>Flows</li><li>Campaigns</li><li>SMS</li></ul>
+            <a href="/blog/email-and-sms-flows-for-d2c-brands.html" class="lb-link">Explore email &amp; SMS <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="lb-art lb-art--diamond" aria-hidden="true">
+            <span class="lb-art__ghost g1"></span><span class="lb-art__ghost g2"></span>
+            <span class="lb-art__x x1"></span><span class="lb-art__x x2"></span><span class="lb-art__x x3"></span><span class="lb-art__x x4"></span>
+            <span class="lb-art__core lb-grain"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </article>
+        <article class="lb-svc__card" id="svc-b2b" data-reveal>
+          <div class="lb-svc__text">
+            <h3 class="lb-h5">Qualified meetings, not lists of names.</h3>
+            <p>LinkedIn, Meta and Google lead generation plus outbound that books qualified meetings straight into your sales team's calendar.</p>
+            <ul class="lb-tags"><li>LinkedIn</li><li>Outbound</li><li>Qualification</li></ul>
+            <a href="/blog/how-to-qualify-b2b-leads.html" class="lb-link">Explore B2B lead gen <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="lb-art lb-art--circle" aria-hidden="true">
+            <span class="lb-art__ring r1"></span><span class="lb-art__ring r2"></span><span class="lb-art__ring r3"></span>
+            <span class="lb-art__dot d1"></span><span class="lb-art__dot d2"></span><span class="lb-art__dot d3"></span><span class="lb-art__dot d4"></span>
+            <span class="lb-art__core lb-grain"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </article>
+        <article class="lb-svc__card" id="svc-ai" data-reveal>
+          <div class="lb-svc__text">
+            <h3 class="lb-h5">AI that follows up while you sleep.</h3>
+            <p>AI that qualifies and follows up with every lead in minutes, CRM workflows that run themselves, and reporting you can actually read.</p>
+            <ul class="lb-tags"><li>AI follow-up</li><li>CRM workflows</li><li>Reporting</li></ul>
+            <a href="/blog/ai-automation-for-d2c-and-b2b-brands.html" class="lb-link">Explore AI automation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="lb-art lb-art--bars" aria-hidden="true">
+            <span class="lb-art__rule"></span>
+            <span class="lb-art__bar lb-grain b1"></span><span class="lb-art__bar lb-grain b2"></span><span class="lb-art__bar lb-grain b3"></span><span class="lb-art__bar lb-grain b4"></span><span class="lb-art__bar lb-grain b5"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ APPROACH ══════════ -->
+  <section class="lb-approach" id="how-it-works" aria-labelledby="approach-title" data-reveal="dim">
+    <div class="lb-approach__head">
       <div>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
-        <a href="sitemap.html">Sitemap</a>
+        <span class="lb-pill lb-pill--dark">Approach</span>
+        <h2 id="approach-title" class="lb-h2" data-words>A clear path. <br />From audit to growth.</h2>
+        <p class="lb-approach__sub">Small steps. Close collaboration. <br />Something useful at the end of every stage.</p>
+      </div>
+      <a href="/book.html" class="lb-btn lb-btn--light">Book a free call</a>
+    </div>
+    <div class="lb-steps">
+      <div class="lb-step is-open" tabindex="0">
+        <span class="lb-step__num">01</span>
+        <div class="lb-step__body">
+          <h3 class="lb-step__title">Audit</h3>
+          <p>We dig into your offer, margins, funnel and data, then map the channels and system we will build.</p>
+        </div>
+      </div>
+      <div class="lb-step" tabindex="0">
+        <span class="lb-step__num">02</span>
+        <div class="lb-step__body">
+          <h3 class="lb-step__title">Build</h3>
+          <p>Creative, landing pages, email and SMS flows, lead forms and tracking, built and connected before launch.</p>
+        </div>
+      </div>
+      <div class="lb-step" tabindex="0">
+        <span class="lb-step__num">03</span>
+        <div class="lb-step__body">
+          <h3 class="lb-step__title">Launch</h3>
+          <p>Campaigns go live across Meta, Google and LinkedIn, with every lead and cart followed up in minutes.</p>
+        </div>
+      </div>
+      <div class="lb-step" tabindex="0">
+        <span class="lb-step__num">04</span>
+        <div class="lb-step__body">
+          <h3 class="lb-step__title">Scale</h3>
+          <p>Weekly testing across creative, audiences and offers. Budget moves to what works.</p>
+        </div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="script.js?v=20261207c"></script>
+  <!-- ══════════ CASE STUDIES ══════════ -->
+  <section class="lb-results lb-section" id="results" aria-labelledby="results-title">
+    <div class="lb-wrap lb-center lb-head">
+      <span class="lb-pill">Case studies</span>
+      <h2 id="results-title" class="lb-h2 lb-h2--wide" data-words>Real accounts, real campaigns, and the numbers that changed.</h2>
+    </div>
+    <div class="lb-cases" data-reveal>
+      <div class="lb-cases__viewport">
+        <div class="lb-cases__track">
+          <article class="lb-case" aria-label="Western Roof Tiling, 1 of 3">
+            <div class="lb-case__body">
+              <div class="lb-case__stats">
+                <div><p class="lb-case__num"><span data-count="133">133</span></p><p class="lb-case__lbl">leads</p></div>
+                <div><p class="lb-case__num"><span data-count="25.19" data-prefix="$">$25.19</span></p><p class="lb-case__lbl">blended cost per lead</p></div>
+              </div>
+              <div class="lb-case__foot">
+                <ul class="lb-tags"><li>Roof tiling</li><li>2 campaigns</li></ul>
+                <h3 class="lb-h5">133 roof tiling leads, straight from the account.</h3>
+                <a href="/case-study-western-roof-tiling.html" class="lb-link">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              </div>
+            </div>
+            <figure class="lb-case__media">
+              <img src="assets/cs-western-roof-tiling.webp" alt="Meta Ads Manager screenshot for Western Roof Tiling" loading="lazy" decoding="async" />
+              <figcaption><strong>Western Roof Tiling</strong><span>Meta Ads Manager</span></figcaption>
+            </figure>
+          </article>
+          <article class="lb-case" aria-label="Harper Tree Services, 2 of 3">
+            <div class="lb-case__body">
+              <div class="lb-case__stats">
+                <div><p class="lb-case__num"><span data-count="55">55</span></p><p class="lb-case__lbl">leads</p></div>
+                <div><p class="lb-case__num"><span data-count="3.68" data-prefix="£">£3.68</span></p><p class="lb-case__lbl">per lead</p></div>
+              </div>
+              <div class="lb-case__foot">
+                <ul class="lb-tags"><li>Tree services</li><li>£5 a day</li></ul>
+                <h3 class="lb-h5">55 leads on a £5 daily budget.</h3>
+                <a href="/case-study-harper-tree-services.html" class="lb-link">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              </div>
+            </div>
+            <figure class="lb-case__media">
+              <img src="assets/cs-harper-tree-services.webp" alt="Meta Ads Manager screenshot for Harper Tree Services" loading="lazy" decoding="async" />
+              <figcaption><strong>Harper Tree Services</strong><span>Meta Ads Manager</span></figcaption>
+            </figure>
+          </article>
+          <article class="lb-case" aria-label="A Pair of Hands, 3 of 3">
+            <div class="lb-case__body">
+              <div class="lb-case__stats">
+                <div><p class="lb-case__num"><span data-count="126">126</span></p><p class="lb-case__lbl">leads</p></div>
+                <div><p class="lb-case__num"><span data-count="29.24" data-prefix="$">$29.24</span></p><p class="lb-case__lbl">per lead</p></div>
+              </div>
+              <div class="lb-case__foot">
+                <ul class="lb-tags"><li>Service business</li><li>4 months</li></ul>
+                <h3 class="lb-h5">126 leads in four months from one campaign.</h3>
+                <a href="/case-study-a-pair-of-hands.html" class="lb-link">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              </div>
+            </div>
+            <figure class="lb-case__media">
+              <img src="assets/cs-a-pair-of-hands.webp" alt="Meta Ads Manager screenshot for A Pair of Hands" loading="lazy" decoding="async" />
+              <figcaption><strong>A Pair of Hands</strong><span>Meta Ads Manager</span></figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+      <div class="lb-cases__nav">
+        <button type="button" class="lb-cases__btn" data-cases-prev aria-label="Previous case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+        <button type="button" class="lb-cases__btn" data-cases-next aria-label="Next case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CTA SPLIT ══════════ -->
+  <section class="lb-split" aria-labelledby="split-title" data-reveal="dim">
+    <div class="lb-split__text">
+      <h2 id="split-title" class="lb-h2" data-words>You don&rsquo;t need <br />to change everything. <br /><em>Just the right thing.</em></h2>
+      <div class="lb-split__foot">
+        <p>Most systems go live in two to three weeks, with your team involved at every step.</p>
+        <a href="/book.html" class="lb-btn lb-btn--light">Book a free call</a>
+      </div>
+    </div>
+    <div class="lb-split__art lb-grain" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </section>
+
+  <!-- ══════════ ARTICLES ══════════ -->
+  <section class="lb-reads lb-section" aria-labelledby="reads-title">
+    <div class="lb-two">
+      <div class="lb-two__side">
+        <span class="lb-pill">Articles</span>
+        <h2 id="reads-title" class="lb-h2" data-words>Good reads. <br />In plain words.</h2>
+        <p class="lb-sub">Short guides on ads, email and SMS, B2B leads and AI.</p>
+      </div>
+      <div class="lb-reads__grid">
+        <a class="lb-read" href="/blog/meta-ads-for-d2c-brands.html" data-reveal>
+          <p class="lb-read__text">How D2C brands can structure Meta ads, creative testing and retargeting so ad spend turns into profitable first orders and repeat customers.</p>
+          <div class="lb-read__foot"><div><p class="lb-read__title">Meta ads for D2C brands</p><p class="lb-read__meta">Article · 4 min read</p></div><span class="lb-read__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        </a>
+        <a class="lb-read" href="/blog/how-to-qualify-b2b-leads.html" data-reveal data-reveal-delay="100">
+          <p class="lb-read__text">The right form questions, fast AI follow-up and clear routing, so sales time goes to buyers who are ready.</p>
+          <div class="lb-read__foot"><div><p class="lb-read__title">How to qualify B2B leads</p><p class="lb-read__meta">Article · 4 min read</p></div><span class="lb-read__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        </a>
+        <a class="lb-read lb-read--wide" href="/blog/the-vobet-media-story.html" data-reveal>
+          <figure class="lb-read__photo"><img src="assets/founder-kartik-sharma.webp?v=2" alt="Kartik Sharma, founder of Vobet Media" loading="lazy" decoding="async" /></figure>
+          <div class="lb-read__wide-body">
+            <p class="lb-read__big">Kartik Sharma, founder. Started in digital marketing at 13.</p>
+            <div class="lb-read__foot"><div><p class="lb-read__title">The Vobet Media story</p><p class="lb-read__meta">Article · 4 min read</p></div><span class="lb-read__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+          </div>
+        </a>
+        <a class="lb-read" href="/blog/pay-per-appointment-cost-home-renovation.html" data-reveal>
+          <p class="lb-read__text">How pay-per-appointment pricing works, and how to work out your real cost per appointment from cost per lead and booking rate.</p>
+          <div class="lb-read__foot"><div><p class="lb-read__title">Pay-per-appointment costs</p><p class="lb-read__meta">Article · 5 min read</p></div><span class="lb-read__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        </a>
+        <a class="lb-read lb-read--dark" href="/blog.html" data-reveal data-reveal-delay="100">
+          <p class="lb-read__text">Guides on ads, email and SMS, B2B leads and AI automation for D2C and B2B brands.</p>
+          <div class="lb-read__foot"><div><p class="lb-read__title">All articles</p><p class="lb-read__meta">Browse the blog</p></div><span class="lb-read__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FAQ ══════════ -->
+  <section class="lb-faq lb-section" id="faq" aria-labelledby="faq-title">
+    <div class="lb-two">
+      <div class="lb-two__side">
+        <span class="lb-pill">FAQ</span>
+        <h2 id="faq-title" class="lb-h2" data-words>Common questions, clear answers.</h2>
+      </div>
+      <div class="lb-faq__list">
+        <details class="lb-faq__item" data-reveal>
+          <summary>How long before we see anything?</summary>
+          <div class="lb-faq__a"><p>The build takes roughly two weeks: offer, creative, landing pages, tracking, email and SMS flows, and the follow-up system. Campaigns usually go live in week two or three, and the first data arrives within days of launch. We then improve it every week.</p></div>
+        </details>
+        <details class="lb-faq__item" data-reveal>
+          <summary>What does it cost?</summary>
+          <div class="lb-faq__a"><p>A monthly management fee plus your ad budget, which stays in your own account. The right budget depends on your margins, your average order value or deal size, and how fast you want to grow, so we set both together on the call before you commit to anything.</p></div>
+        </details>
+        <details class="lb-faq__item" data-reveal>
+          <summary>Who writes the ads?</summary>
+          <div class="lb-faq__a"><p>We do: every ad, landing page, email, SMS and automation. You approve each ad before it goes live, so nothing runs under your name that you have not seen.</p></div>
+        </details>
+        <details class="lb-faq__item" data-reveal>
+          <summary>What do you need from us?</summary>
+          <div class="lb-faq__a"><p>Access to your ad accounts, store or CRM, and email/SMS platform, quick turnaround on approvals, and for B2B someone on your side who takes the meetings we book. Everything else sits with us.</p></div>
+        </details>
+        <details class="lb-faq__item" data-reveal>
+          <summary>Who do you work with?</summary>
+          <div class="lb-faq__a"><p>D2C and ecommerce brands that want profitable new customers and more repeat orders, and B2B companies that want a steady pipeline of qualified meetings. If your numbers do not support paid growth yet, we will say so on the call rather than take you on.</p></div>
+        </details>
+        <details class="lb-faq__item" data-reveal>
+          <summary>Do you work with Shopify?</summary>
+          <div class="lb-faq__a"><p>Yes. We work with Shopify and other store platforms, the main email and SMS tools, and the common B2B CRMs. If you already have a stack, we build on it rather than replace it.</p></div>
+        </details>
+        <a href="/faq.html" class="lb-link lb-faq__more">More questions <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FINAL CTA ══════════ -->
+  <section class="lb-final" id="book" aria-labelledby="final-title">
+    <div class="lb-final__panel">
+      <div class="lb-final__row">
+        <h2 id="final-title" class="lb-final__title" data-words>Let&rsquo;s find your first growth win.</h2>
+        <div class="lb-final__side">
+          <p>We find where growth leaks, connect the tools you already use, and build systems your team actually trusts.</p>
+          <a href="/book.html" class="lb-btn lb-btn--dark">Book a free call</a>
+        </div>
+      </div>
+      <div class="lb-final__band lb-grain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lb-footer">
+  <div class="lb-footer__top">
+    <div class="lb-footer__brand">
+      <a href="/" class="lb-logo lb-logo--light" aria-label="Vobet Media home"><span>vobet media</span></a>
+      <p>Ads, email &amp; SMS, B2B lead generation and AI automation for D2C and B2B brands.</p>
+      <a href="mailto:hello@vobetmedia.com" class="lb-footer__mail">hello@vobetmedia.com</a>
+    </div>
+    <div class="lb-footer__cols">
+      <div><p class="lb-footer__h">Explore</p><a href="/#about">About</a><a href="/case-studies.html">Case studies</a><a href="/blog.html">Articles</a><a href="/faq.html">FAQ</a></div>
+      <div><p class="lb-footer__h">Services</p><a href="/#services">Meta &amp; Google Ads</a><a href="/#services">Email &amp; SMS</a><a href="/#services">B2B Lead Gen</a><a href="/#services">AI Automation</a><a href="/tab">The Agency Backend</a></div>
+      <div><p class="lb-footer__h">Work with us</p><a href="/book.html">Book a call</a><a href="/onboarding/">Client onboarding</a><a href="/training.html">Free training</a><a href="/sitemap.html">Sitemap</a></div>
+    </div>
+  </div>
+  <div class="lb-footer__word" aria-hidden="true">vobet</div>
+  <div class="lb-footer__bottom"><span>© 2026 Vobet Media. Growth for D2C and B2B brands.</span><span><a href="/terms-and-conditions.html">Terms of Service</a><a href="/privacy-policy.html">Privacy Policy</a></span></div>
+</footer>
+
+<script src="script.js?v=20261207c"></script>
+<script src="/motion.js?v=20261209a" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -487,8 +627,8 @@
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
-          ".hero h1",
-          ".hero__sub"
+          ".lb-hero h1",
+          ".lb-hero__sub"
         ]
       }
     },

@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://vobetmedia.com/blog/meta-ads-for-d2c-brands.html" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="author" content="Vobet Media" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#F6F8F9" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
@@ -42,9 +42,11 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/satoshi-500.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/instrument-serif-italic.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/schibsted-grotesk-latin.woff2" crossorigin />
   <link rel="stylesheet" href="../styles.css?v=20261207c" />
+  <link rel="stylesheet" href="/theme.css?v=20261209a" />
+  <link rel="stylesheet" href="/motion.css?v=20261209a" />
 
   <script type="application/ld+json">
 {
@@ -166,21 +168,19 @@
 <body>
 
   <!-- ══════════ NAV ══════════ -->
-  <header class="nav-wrap">
-    <nav class="nav" data-appear>
-      <a href="../index.html" class="nav__logo" aria-label="Vobet Media — home"><span class="nav__logo-mark" aria-hidden="true"><svg viewBox="352 352 386 386" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M387 387 545 685 703 387" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav__logo-text"><span class="nav__logo-name">Vobet</span><span class="nav__logo-sub">Media</span></span></a>
-      <div class="nav__links" id="navLinks">
-        <a href="../index.html#how-it-works">How It Works</a>
-        <a href="../case-studies.html">Case Studies</a>
-        <a href="../blog.html">Articles</a>
+  <header class="lb-header">
+    <nav class="lb-nav">
+      <a href="/" class="lb-logo" aria-label="Vobet Media home"><svg class="lb-logo__mark" viewBox="352 352 386 386" fill="none" aria-hidden="true"><path d="M387 387 545 685 703 387" stroke="#181A1B" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span>vobet media</span></a>
+      <div class="lb-nav__links" id="navLinks">
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/case-studies.html">Case studies</a>
+        <a href="/blog.html">Articles</a>
         <a href="/tab">The Agency Backend</a>
+        <a href="/book.html" class="lb-btn lb-btn--dark lb-nav__menu-cta">Book a free call</a>
       </div>
-      <div class="nav__cta">
-        <a href="../book.html" class="btn btn--primary">Book a call</a>
-      </div>
-      <button class="nav__burger" id="navBurger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="/book.html" class="lb-btn lb-btn--dark lb-nav__cta">Book a free call</a>
+      <button class="lb-burger" id="navBurger" aria-label="Open menu"><span></span><span></span></button>
     </nav>
   </header>
 
@@ -254,47 +254,24 @@
   </main>
 
   <!-- ══════════ FOOTER ══════════ -->
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <a href="../index.html" class="nav__logo" aria-label="Vobet Media — home"><span class="nav__logo-mark" aria-hidden="true"><svg viewBox="352 352 386 386" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M387 387 545 685 703 387" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav__logo-text"><span class="nav__logo-name">Vobet</span><span class="nav__logo-sub">Media</span></span></a>
-        <p>Ads, email &amp; SMS, B2B lead gen and AI automation, built for D2C and B2B brands.</p>
-        <p class="footer__contact">
-          <a href="mailto:hello@vobetmedia.com">hello@vobetmedia.com</a>
-        </p>
+  <footer class="lb-footer">
+    <div class="lb-footer__top">
+      <div class="lb-footer__brand">
+        <a href="/" class="lb-logo lb-logo--light" aria-label="Vobet Media home"><span>vobet media</span></a>
+        <p>Ads, email &amp; SMS, B2B lead generation and AI automation for D2C and B2B brands.</p>
+        <a href="mailto:hello@vobetmedia.com" class="lb-footer__mail">hello@vobetmedia.com</a>
       </div>
-      <div class="footer__col">
-        <h4>Pages</h4>
-        <a href="../index.html#how-it-works">How It Works</a>
-        <a href="../index.html#results">Results</a>
-        <a href="../case-studies.html">Case Studies</a>
-        <a href="../blog.html">Articles</a>
-        <a href="../faq.html">FAQ</a>
-        <a href="/tab">The Agency Backend</a>
-      </div>
-      <div class="footer__col">
-        <h4>Work with us</h4>
-        <a href="../book.html">Book a call</a>
-        <a href="../onboarding/">Client Onboarding</a>
-        <a href="../training.html">Free Training</a>
-      </div>
-      <div class="footer__col">
-        <h4>Information</h4>
-        <a href="../privacy-policy.html">Privacy Policy</a>
-        <a href="../terms-and-conditions.html">Terms &amp; Conditions</a>
-        <a href="../sitemap.html">Sitemap</a>
+      <div class="lb-footer__cols">
+        <div><p class="lb-footer__h">Explore</p><a href="/#about">About</a><a href="/case-studies.html">Case studies</a><a href="/blog.html">Articles</a><a href="/faq.html">FAQ</a></div>
+        <div><p class="lb-footer__h">Services</p><a href="/#services">Meta &amp; Google Ads</a><a href="/#services">Email &amp; SMS</a><a href="/#services">B2B Lead Gen</a><a href="/#services">AI Automation</a><a href="/tab">The Agency Backend</a></div>
+        <div><p class="lb-footer__h">Work with us</p><a href="/book.html">Book a call</a><a href="/onboarding/">Client onboarding</a><a href="/training.html">Free training</a><a href="/sitemap.html">Sitemap</a></div>
       </div>
     </div>
-    <div class="container footer__bottom">
-      <span>© Vobet Media 2026</span>
-      <div>
-        <a href="../privacy-policy.html">Privacy Policy</a>
-        <a href="../terms-and-conditions.html">Terms &amp; Conditions</a>
-        <a href="../sitemap.html">Sitemap</a>
-      </div>
-    </div>
+    <div class="lb-footer__word" aria-hidden="true">vobet</div>
+    <div class="lb-footer__bottom"><span>© 2026 Vobet Media. Growth for D2C and B2B brands.</span><span><a href="/terms-and-conditions.html">Terms of Service</a><a href="/privacy-policy.html">Privacy Policy</a></span></div>
   </footer>
 
   <script src="../script.js?v=20261207c"></script>
+  <script src="/motion.js?v=20261209a" defer></script>
 </body>
 </html>
