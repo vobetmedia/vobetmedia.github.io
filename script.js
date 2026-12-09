@@ -23,10 +23,16 @@ try {
 const burger = document.getElementById('navBurger');
 const navLinks = document.getElementById('navLinks');
 if (burger && navLinks) {
-  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  const setOpen = (open) => {
+    navLinks.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', () => setOpen(!navLinks.classList.contains('open')));
   navLinks.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => navLinks.classList.remove('open'))
+    a.addEventListener('click', () => setOpen(false))
   );
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navLinks.classList.contains('open')) { setOpen(false); burger.focus(); } });
 }
 
 // URL fields: accept "aimax.work" without forcing the user to type "https://"
@@ -126,7 +132,7 @@ if (navWrap) {
 })();
 
 // The Agency Backend (/tab): inline Cal.com booking (cal.com/kartiksh/audit), loaded when the
-// section comes near the viewport, themed to the site palette (light).
+// section comes near the viewport, themed to the site palette (light card on the light band).
 (() => {
   const el = document.getElementById('partnerCal');
   if (!el) return;
@@ -135,7 +141,7 @@ if (navWrap) {
     Cal("init", "audit", { origin: "https://app.cal.com" });
     el.innerHTML = '';
     Cal.ns.audit("inline", { elementOrSelector: "#partnerCal", calLink: el.dataset.calLink, config: { layout: 'month_view', theme: 'light', 'metadata[source]': 'agency_backend' } });
-    Cal.ns.audit("ui", { theme: 'light', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#181A1B', 'cal-brand-emphasis': '#26292B', 'cal-brand-text': '#ffffff', 'cal-bg': '#ffffff', 'cal-bg-emphasis': '#EDF1F4', 'cal-bg-muted': '#F6F8F9', 'cal-bg-subtle': '#F6F8F9', 'cal-border': 'rgba(24,26,27,0.1)', 'cal-border-subtle': 'rgba(24,26,27,0.08)', 'cal-text': '#181A1B', 'cal-text-emphasis': '#181A1B', 'cal-text-muted': '#64696F', 'cal-text-subtle': '#64696F' } } });
+    Cal.ns.audit("ui", { theme: 'light', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#181715', 'cal-brand-emphasis': '#2A2825', 'cal-brand-text': '#EFECE8', 'cal-bg': '#ffffff', 'cal-bg-emphasis': '#EFECE8', 'cal-bg-muted': '#F5F2EF', 'cal-bg-subtle': '#F5F2EF', 'cal-border': 'rgba(26,25,23,0.12)', 'cal-border-subtle': 'rgba(26,25,23,0.08)', 'cal-text': '#1A1917', 'cal-text-emphasis': '#1A1917', 'cal-text-muted': '#5C5A54', 'cal-text-subtle': '#7A7770' } } });
   };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
