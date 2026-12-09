@@ -42,12 +42,14 @@
 /* ── Layout ───────────────────────────────── */
 .f-home .fh-wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--h-pad-x); }
 .f-home .fh-center { text-align: center; }
+.f-home .fh-nw { white-space: nowrap; }
 .f-home .fh-head { text-align: center; margin: 0 auto 64px; max-width: 1000px; }
 .f-home .fh-head .f-kicker { margin-bottom: 20px; }
 .f-home .fh-actions { display: flex; justify-content: center; margin-top: 48px; }
 .f-home .fh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .f-home > section { padding: var(--h-sec-y) 0; }
+.f-home [id] { scroll-margin-top: 96px; }
 
 /* glassy warm card used on light bands */
 .f-home .fh-card {
@@ -563,6 +565,7 @@
   .f-home { --h-pad-x: 20px; }
   .f-home .f-h2, .f-home .fh-cta__title { font-size: 31px; }
   .f-home .fh-letter__card { padding: 40px 22px; }
+  .f-home .fh-sign__script { font-size: 40px; }
   .f-home .fh-case__text { padding: 28px 22px; }
   .f-home .fh-feat, .f-home .fh-feat--wide { padding: 24px; }
   .f-home .fh-icons { gap: 6px; max-width: 250px; }
