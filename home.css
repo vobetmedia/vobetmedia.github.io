@@ -165,7 +165,7 @@
 .f-home .fh-sign__script {
   font-family: 'Vobet Sign', 'Snell Roundhand', 'Brush Script MT', cursive; font-style: italic;
   font-size: 58px; line-height: 1; color: var(--h-ink); white-space: nowrap;
-  margin-left: -44px; margin-bottom: -14px; transform: rotate(-4deg); transform-origin: left bottom;
+  margin-left: 18px; margin-bottom: -10px; transform: rotate(-4deg); transform-origin: left bottom;
   letter-spacing: -.01em;
 }
 .f-home .fh-sign__name { margin-top: 36px; font-size: 21px; font-weight: 500; letter-spacing: -.025em; color: var(--h-ink); }
@@ -500,9 +500,9 @@
   .f-home .fh-letter__list li { padding-left: 26px; }
   .f-home .fh-letter__list li + li { margin-top: 12px; }
   .f-home .fh-sign { margin-top: 48px; }
-  .f-home .fh-sign__row { height: 112px; }
-  .f-home .fh-sign__photo { width: 112px; height: 112px; }
-  .f-home .fh-sign__script { font-size: 46px; margin-left: -36px; }
+  .f-home .fh-sign__row { height: 88px; }
+  .f-home .fh-sign__photo { width: 88px; height: 88px; }
+  .f-home .fh-sign__script { font-size: 34px; margin-left: 12px; }
   .f-home .fh-sign__name { font-size: 19px; }
   .f-home .fh-sign__role { font-size: 17px; }
 
