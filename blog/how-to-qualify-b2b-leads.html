@@ -7,12 +7,12 @@
   <meta name="description" content="How B2B companies can qualify leads before the sales call with the right form questions, fast AI follow-up and clear routing, so sales time goes to buyers who are ready." />
   <link rel="canonical" href="https://vobetmedia.com/blog/how-to-qualify-b2b-leads.html" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <meta name="author" content="Vobet Media" />
-  <meta name="theme-color" content="#F6F8F9" />
+  <meta name="author" content="Vobet AI" />
+  <meta name="theme-color" content="#181715" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Vobet Media" />
+  <meta property="og:site_name" content="Vobet AI" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://vobetmedia.com/blog/how-to-qualify-b2b-leads.html" />
   <meta property="og:title" content="How to Qualify B2B Leads Before They Reach Your Sales Team" />
@@ -42,11 +42,10 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/schibsted-grotesk-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=20261210b" />
-  <link rel="stylesheet" href="/theme.css?v=20261210b" />
-  <link rel="stylesheet" href="/motion.css?v=20261210b" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="../styles.css?v=20261211a" />
+  <link rel="stylesheet" href="/theme.css?v=20261211a" />
+  <link rel="stylesheet" href="/motion.css?v=20261211a" />
 
   <script type="application/ld+json">
 {
@@ -85,13 +84,13 @@
       "author": {
         "@type": "Organization",
         "@id": "https://vobetmedia.com/#organization",
-        "name": "Vobet Media",
+        "name": "Vobet AI",
         "url": "https://vobetmedia.com/"
       },
       "publisher": {
         "@type": "Organization",
         "@id": "https://vobetmedia.com/#organization",
-        "name": "Vobet Media",
+        "name": "Vobet AI",
         "logo": {
           "@type": "ImageObject",
           "url": "https://vobetmedia.com/assets/apple-touch-icon.png"
@@ -113,13 +112,13 @@
         {
           "@type": "Organization",
           "@id": "https://vobetmedia.com/#organization",
-          "name": "Vobet Media"
+          "name": "Vobet AI"
         }
       ],
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://vobetmedia.com/blog.html#blog",
-        "name": "Vobet Media Articles"
+        "name": "Vobet AI Articles"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -168,19 +167,19 @@
 <body>
 
   <!-- ══════════ NAV ══════════ -->
-  <header class="lb-header">
-    <nav class="lb-nav">
-      <a href="/" class="lb-logo" aria-label="Vobet Media home"><svg class="lb-logo__mark" viewBox="352 352 386 386" fill="none" aria-hidden="true"><path d="M387 387 545 685 703 387" stroke="#181A1B" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span>vobet media</span></a>
-      <div class="lb-nav__links" id="navLinks">
+  <header class="f-header">
+    <nav class="f-nav" aria-label="Main">
+      <a href="/" class="f-logo" aria-label="Vobet AI home"><svg class="f-logo__mark" viewBox="352 352 386 386" fill="none" aria-hidden="true"><path d="M387 387 545 685 703 387" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="f-logo__word">vobet<sup>AI</sup></span></a>
+      <div class="f-nav__links" id="navLinks">
         <a href="/#about">About</a>
         <a href="/#services">Services</a>
         <a href="/case-studies.html">Case studies</a>
-        <a href="/blog.html">Articles</a>
+        <a href="/blog.html" aria-current="page">Articles</a>
         <a href="/tab">The Agency Backend</a>
-        <a href="/book.html" class="lb-btn lb-btn--dark lb-nav__menu-cta">Book a free call</a>
+        <a href="/book.html" class="f-btn f-btn--light f-nav__menu-cta">Book a call</a>
       </div>
-      <a href="/book.html" class="lb-btn lb-btn--dark lb-nav__cta">Book a free call</a>
-      <button class="lb-burger" id="navBurger" aria-label="Open menu"><span></span><span></span></button>
+      <a href="/book.html" class="f-btn f-btn--light f-nav__cta">Book a call</a>
+      <button class="f-burger" id="navBurger" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
     </nav>
   </header>
 
@@ -189,12 +188,12 @@
     <!-- ══════════ HEADER ══════════ -->
     <section class="post-hero">
       <div class="container">
-        <a href="../blog.html" class="post-back reveal">← All articles</a>
-        <div class="post-hero__meta reveal">
+        <a href="../blog.html" class="post-back reveal" data-reveal>← All articles</a>
+        <div class="post-hero__meta reveal" data-reveal>
           <span>B2B</span><i>•</i><span>November 2026</span><i>•</i><span>4 min read</span>
         </div>
-        <h1 class="reveal">How to Qualify B2B Leads Before They Reach Your Sales Team</h1>
-        <p class="post-hero__dek reveal">
+        <h1 class="reveal" data-words>How to Qualify B2B Leads Before They Reach Your Sales Team</h1>
+        <p class="post-hero__dek reveal" data-reveal>
           Every unqualified call costs your sales team time. A few questions and a fast reply fix most of it.
         </p>
       </div>
@@ -203,22 +202,22 @@
     <!-- ══════════ BODY ══════════ -->
     <section class="section" style="padding-top:0">
       <div class="container">
-        <figure class="post-figure reveal">
+        <figure class="post-figure reveal" data-reveal>
           <img fetchpriority="high" decoding="async" src="../assets/blog-qualify-v2-lb.webp" alt="How to Qualify B2B Leads Before They Reach Your Sales Team" width="1400" height="800" />
           <figcaption>Qualify before the sales call.</figcaption>
         </figure>
         <article class="post-body">
-          <div class="post-summary">
+          <div class="post-summary" data-reveal>
             <strong>In short</strong>
             <p>B2B lead qualification works best before the sales call: a short form asks about company size, role, need and timeline, AI follow-up replies within minutes and asks the remaining questions, and qualified leads are routed straight to a booked meeting while the rest go into a nurture sequence.</p>
           </div>
-          <div class="post-facts">
+          <div class="post-facts" data-reveal>
             <strong>Key facts</strong>
             <ul><li>Ask about company size, role, need and timeline up front.</li><li>Reply to new leads within minutes.</li><li>Route qualified leads straight to a booked meeting.</li><li>Nurture the rest instead of deleting them.</li></ul>
           </div>
           <!-- viz -->
-          <figure class="viz"><p class="viz__title">Qualification before the sales call</p><div class="viz-funnel"><div class="viz-funnel__layer" style="--fw:100%"><b>All leads</b><small>form fills from every channel</small></div><div class="viz-funnel__layer" style="--fw:82%"><b>Qualified leads</b><small>right size, role, need, timeline</small></div><div class="viz-funnel__layer" style="--fw:64%"><b>Booked meetings</b><small>straight into the calendar</small></div></div><figcaption>How qualification narrows leads to meetings (no client data).</figcaption></figure>
-          <figure class="viz"><p class="viz__title">Four questions that do most of the work</p><div class="viz-cards3d"><div class="viz-card viz-card--accent"><h4>Company</h4><ul><li>Size or revenue</li><li>Right fit?</li></ul></div><div class="viz-card"><h4>Role</h4><ul><li>Decision-maker?</li><li>Influencer?</li></ul></div><div class="viz-card"><h4>Need &amp; timeline</h4><ul><li>What problem?</li><li>This quarter or later?</li></ul></div></div><figcaption>Questions we add to B2B lead forms.</figcaption></figure>
+          <figure class="viz" data-reveal><p class="viz__title">Qualification before the sales call</p><div class="viz-funnel"><div class="viz-funnel__layer" style="--fw:100%"><b>All leads</b><small>form fills from every channel</small></div><div class="viz-funnel__layer" style="--fw:82%"><b>Qualified leads</b><small>right size, role, need, timeline</small></div><div class="viz-funnel__layer" style="--fw:64%"><b>Booked meetings</b><small>straight into the calendar</small></div></div><figcaption>How qualification narrows leads to meetings (no client data).</figcaption></figure>
+          <figure class="viz" data-reveal><p class="viz__title">Four questions that do most of the work</p><div class="viz-cards3d"><div class="viz-card viz-card--accent"><h4>Company</h4><ul><li>Size or revenue</li><li>Right fit?</li></ul></div><div class="viz-card"><h4>Role</h4><ul><li>Decision-maker?</li><li>Influencer?</li></ul></div><div class="viz-card"><h4>Need &amp; timeline</h4><ul><li>What problem?</li><li>This quarter or later?</li></ul></div></div><figcaption>Questions we add to B2B lead forms.</figcaption></figure>
           <!-- /viz -->
 
 <p>A B2B sales team’s time is expensive. Every call with someone who was never going to buy is time not spent with someone who was. Qualification is how you protect it, and it works best before the call, not during it.</p>
@@ -234,17 +233,17 @@
 
           <section class="post-faq" aria-labelledby="post-faq-title">
             <h2 id="post-faq-title">Common questions</h2>
-            <details class="faq__item"><summary>What questions should a B2B lead form ask?</summary><p>Company size, role, the problem they want solved, and timeline.</p></details>
-<details class="faq__item"><summary>Does qualification reduce lead volume?</summary><p>Usually a little, and on purpose: it removes leads that would waste sales time.</p></details>
-<details class="faq__item"><summary>What happens to leads that are not ready?</summary><p>They go into a nurture sequence instead of being deleted.</p></details>
+            <details class="faq__item f-faq__item"><summary>What questions should a B2B lead form ask?</summary><p>Company size, role, the problem they want solved, and timeline.</p></details>
+<details class="faq__item f-faq__item"><summary>Does qualification reduce lead volume?</summary><p>Usually a little, and on purpose: it removes leads that would waste sales time.</p></details>
+<details class="faq__item f-faq__item"><summary>What happens to leads that are not ready?</summary><p>They go into a nurture sequence instead of being deleted.</p></details>
           </section>
 
-          <section class="post-about" aria-labelledby="post-about-title"><h2 id="post-about-title">About Vobet Media</h2><p><strong>Vobet Media</strong> is a growth partner for B2B and service businesses. It runs Meta and Google ads that bring in leads and booked appointments for service businesses, lead generation and outbound for B2B companies, and email, SMS and AI follow-up for both. Campaigns run in the client's own accounts and results are published as real ad-account screenshots. Vobet Media was founded by <strong>Kartik Sharma</strong>, who started in digital marketing at 13 and has four years of hands-on experience. Learn more on the <a href="../index.html">home page</a>, <a href="../index.html#founder">meet the founder</a>, see the <a href="../case-studies.html">case studies</a> or <a href="../book.html">book a call</a>.</p></section>
+          <section class="post-about" data-reveal aria-labelledby="post-about-title"><h2 id="post-about-title">About Vobet AI</h2><p><strong>Vobet AI</strong> is a growth partner for B2B and service businesses. It runs Meta and Google ads that bring in leads and booked appointments for service businesses, lead generation and outbound for B2B companies, and email, SMS and AI follow-up for both. Campaigns run in the client's own accounts and results are published as real ad-account screenshots. Vobet AI was founded by <strong>Kartik Sharma</strong>, who started in digital marketing at 13 and has four years of hands-on experience. Learn more on the <a href="../index.html">home page</a>, <a href="../index.html#founder">meet the founder</a>, see the <a href="../case-studies.html">case studies</a> or <a href="../book.html">book a call</a>.</p></section>
 
-          <section class="post-related" aria-labelledby="post-related-title"><h2 id="post-related-title">Related articles</h2><ul><li><a href="why-we-work-with-b2b-and-service-businesses.html">Why Vobet Media Works With B2B and Service Businesses</a></li><li><a href="ai-automation-for-b2b-and-service-businesses.html">AI Automation for B2B and Service Businesses: What It Should Actually Do</a></li><li><a href="the-vobet-media-story.html">The Vobet Media Story</a></li></ul></section>
+          <section class="post-related" data-reveal aria-labelledby="post-related-title"><h2 id="post-related-title">Related articles</h2><ul><li><a href="why-we-work-with-b2b-and-service-businesses.html">Why Vobet AI Works With B2B and Service Businesses</a></li><li><a href="ai-automation-for-b2b-and-service-businesses.html">AI Automation for B2B and Service Businesses: What It Should Actually Do</a></li><li><a href="the-vobet-media-story.html">The Vobet AI Story</a></li></ul></section>
         </article>
 
-        <div class="post-cta">
+        <div class="post-cta" data-reveal>
           <p>Want more qualified meetings for your sales team?</p>
           <a href="../book.html" class="btn btn--primary">Book a call</a>
         </div>
@@ -254,24 +253,32 @@
   </main>
 
   <!-- ══════════ FOOTER ══════════ -->
-  <footer class="lb-footer">
-    <div class="lb-footer__top">
-      <div class="lb-footer__brand">
-        <a href="/" class="lb-logo lb-logo--light" aria-label="Vobet Media home"><span>vobet media</span></a>
-        <p>Ads, follow-up, B2B lead generation and AI automation for B2B and service businesses.</p>
-        <a href="mailto:hello@vobetmedia.com" class="lb-footer__mail">hello@vobetmedia.com</a>
+  <footer class="f-footer">
+    <div class="f-footer__inner">
+      <div class="f-footer__top">
+        <p class="f-footer__statement">The AI partner beneath <span>B2B and service businesses.</span></p>
+        <div class="f-footer__cta">
+          <span class="f-eyebrow">Get started.</span>
+          <a href="/book.html" class="f-btn f-btn--light">Book a call</a>
+        </div>
       </div>
-      <div class="lb-footer__cols">
-        <div><p class="lb-footer__h">Explore</p><a href="/#about">About</a><a href="/case-studies.html">Case studies</a><a href="/blog.html">Articles</a><a href="/faq.html">FAQ</a></div>
-        <div><p class="lb-footer__h">Services</p><a href="/#services">Meta &amp; Google Ads</a><a href="/#services">Email &amp; SMS</a><a href="/#services">B2B Lead Gen</a><a href="/#services">AI Automation</a><a href="/tab">The Agency Backend</a></div>
-        <div><p class="lb-footer__h">Work with us</p><a href="/book.html">Book a call</a><a href="/onboarding/">Client onboarding</a><a href="/training.html">Free training</a><a href="/sitemap.html">Sitemap</a></div>
+      <div class="f-footer__mid">
+        <div class="f-footer__info">
+          <div><p class="f-eyebrow">Contact</p><a href="mailto:hello@vobetmedia.com" class="f-footer__mail">hello@vobetmedia.com</a></div>
+          <div><p class="f-eyebrow">What we do</p><p>Meta and Google ads, AI follow-up, email and SMS, B2B lead generation and AI automation for B2B and service businesses.</p></div>
+        </div>
+        <nav class="f-footer__cols" aria-label="Footer">
+          <div><p class="f-eyebrow">Explore</p><a href="/#about">About</a><a href="/case-studies.html">Case studies</a><a href="/blog.html">Articles</a><a href="/faq.html">FAQ</a></div>
+          <div><p class="f-eyebrow">Services</p><a href="/#services">Meta &amp; Google Ads</a><a href="/#services">Email &amp; SMS</a><a href="/#services">B2B Lead Gen</a><a href="/#services">AI Automation</a><a href="/tab">The Agency Backend</a></div>
+          <div><p class="f-eyebrow">Work with us</p><a href="/book.html">Book a call</a><a href="/onboarding/">Client onboarding</a><a href="/training.html">Free training</a><a href="/sitemap.html">Sitemap</a></div>
+        </nav>
       </div>
+      <div class="f-footer__word" aria-hidden="true">vobet<sup>AI</sup></div>
+      <div class="f-footer__bottom"><span>&copy; 2026 Vobet AI. All rights reserved.</span><span><a href="/terms-and-conditions.html">Terms of Service</a><a href="/privacy-policy.html">Privacy Policy</a></span></div>
     </div>
-    <div class="lb-footer__word" aria-hidden="true">vobet</div>
-    <div class="lb-footer__bottom"><span>© 2026 Vobet Media. Growth for B2B and service businesses.</span><span><a href="/terms-and-conditions.html">Terms of Service</a><a href="/privacy-policy.html">Privacy Policy</a></span></div>
   </footer>
 
-  <script src="../script.js?v=20261210b"></script>
-  <script src="/motion.js?v=20261210b" defer></script>
+  <script src="../script.js?v=20261211a"></script>
+  <script src="/motion.js?v=20261211a" defer></script>
 </body>
 </html>

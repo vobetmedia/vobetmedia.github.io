@@ -7,12 +7,12 @@
   <meta name="description" content="Why B2B and service businesses do better building their own growth engine of ads, data, email and SMS, and automation than renting customers or leads from marketplaces and lead vendors." />
   <link rel="canonical" href="https://vobetmedia.com/blog/building-your-own-pay-per-lead-engine.html" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <meta name="author" content="Vobet Media" />
-  <meta name="theme-color" content="#F6F8F9" />
+  <meta name="author" content="Vobet AI" />
+  <meta name="theme-color" content="#181715" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Vobet Media" />
+  <meta property="og:site_name" content="Vobet AI" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://vobetmedia.com/blog/building-your-own-pay-per-lead-engine.html" />
   <meta property="og:title" content="Why Brands Should Own Their Growth Engine Instead of Renting One" />
@@ -42,11 +42,10 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/schibsted-grotesk-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=20261210b" />
-  <link rel="stylesheet" href="/theme.css?v=20261210b" />
-  <link rel="stylesheet" href="/motion.css?v=20261210b" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="../styles.css?v=20261211a" />
+  <link rel="stylesheet" href="/theme.css?v=20261211a" />
+  <link rel="stylesheet" href="/motion.css?v=20261211a" />
 
   <script type="application/ld+json">
 {
@@ -85,13 +84,13 @@
       "author": {
         "@type": "Organization",
         "@id": "https://vobetmedia.com/#organization",
-        "name": "Vobet Media",
+        "name": "Vobet AI",
         "url": "https://vobetmedia.com/"
       },
       "publisher": {
         "@type": "Organization",
         "@id": "https://vobetmedia.com/#organization",
-        "name": "Vobet Media",
+        "name": "Vobet AI",
         "logo": {
           "@type": "ImageObject",
           "url": "https://vobetmedia.com/assets/apple-touch-icon.png"
@@ -113,13 +112,13 @@
         {
           "@type": "Organization",
           "@id": "https://vobetmedia.com/#organization",
-          "name": "Vobet Media"
+          "name": "Vobet AI"
         }
       ],
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://vobetmedia.com/blog.html#blog",
-        "name": "Vobet Media Articles"
+        "name": "Vobet AI Articles"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -153,7 +152,7 @@
         },
         {
           "@type": "Question",
-          "name": "Does Vobet Media keep any of the data?",
+          "name": "Does Vobet AI keep any of the data?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Everything lives in accounts the client owns."
@@ -168,19 +167,19 @@
 <body>
 
   <!-- ══════════ NAV ══════════ -->
-  <header class="lb-header">
-    <nav class="lb-nav">
-      <a href="/" class="lb-logo" aria-label="Vobet Media home"><svg class="lb-logo__mark" viewBox="352 352 386 386" fill="none" aria-hidden="true"><path d="M387 387 545 685 703 387" stroke="#181A1B" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span>vobet media</span></a>
-      <div class="lb-nav__links" id="navLinks">
+  <header class="f-header">
+    <nav class="f-nav" aria-label="Main">
+      <a href="/" class="f-logo" aria-label="Vobet AI home"><svg class="f-logo__mark" viewBox="352 352 386 386" fill="none" aria-hidden="true"><path d="M387 387 545 685 703 387" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="f-logo__word">vobet<sup>AI</sup></span></a>
+      <div class="f-nav__links" id="navLinks">
         <a href="/#about">About</a>
         <a href="/#services">Services</a>
         <a href="/case-studies.html">Case studies</a>
-        <a href="/blog.html">Articles</a>
+        <a href="/blog.html" aria-current="page">Articles</a>
         <a href="/tab">The Agency Backend</a>
-        <a href="/book.html" class="lb-btn lb-btn--dark lb-nav__menu-cta">Book a free call</a>
+        <a href="/book.html" class="f-btn f-btn--light f-nav__menu-cta">Book a call</a>
       </div>
-      <a href="/book.html" class="lb-btn lb-btn--dark lb-nav__cta">Book a free call</a>
-      <button class="lb-burger" id="navBurger" aria-label="Open menu"><span></span><span></span></button>
+      <a href="/book.html" class="f-btn f-btn--light f-nav__cta">Book a call</a>
+      <button class="f-burger" id="navBurger" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
     </nav>
   </header>
 
@@ -189,12 +188,12 @@
     <!-- ══════════ HEADER ══════════ -->
     <section class="post-hero">
       <div class="container">
-        <a href="../blog.html" class="post-back reveal">← All articles</a>
-        <div class="post-hero__meta reveal">
+        <a href="../blog.html" class="post-back reveal" data-reveal>← All articles</a>
+        <div class="post-hero__meta reveal" data-reveal>
           <span>Strategy</span><i>•</i><span>September 2026</span><i>•</i><span>4 min read</span>
         </div>
-        <h1 class="reveal">Why Brands Should Own Their Growth Engine Instead of Renting One</h1>
-        <p class="post-hero__dek reveal">
+        <h1 class="reveal" data-words>Why Brands Should Own Their Growth Engine Instead of Renting One</h1>
+        <p class="post-hero__dek reveal" data-reveal>
           Renting customers or leads is easy to start and expensive to keep. Owning the engine compounds.
         </p>
       </div>
@@ -203,22 +202,22 @@
     <!-- ══════════ BODY ══════════ -->
     <section class="section" style="padding-top:0">
       <div class="container">
-        <figure class="post-figure reveal">
+        <figure class="post-figure reveal" data-reveal>
           <img fetchpriority="high" decoding="async" src="../assets/blog-own-engine-lb.webp" alt="Why Brands Should Own Their Growth Engine Instead of Renting One" width="1400" height="800" />
           <figcaption>Own the engine. Don’t rent it.</figcaption>
         </figure>
         <article class="post-body">
-          <div class="post-summary">
+          <div class="post-summary" data-reveal>
             <strong>In short</strong>
             <p>Buying leads, relying on marketplaces or paying an agency that keeps the data is renting growth: it stops when the payments stop. Owning the engine (ad accounts, audiences, email and SMS lists, CRM data and automation) means every month of work makes the next month cheaper and more predictable.</p>
           </div>
-          <div class="post-facts">
+          <div class="post-facts" data-reveal>
             <strong>Key facts</strong>
             <ul><li>Rented growth stops when the payments stop.</li><li>Owned ad accounts, audiences and lists compound over time.</li><li>Email and SMS lists are a channel you do not pay to reach again.</li><li>Owned data makes every future campaign smarter.</li></ul>
           </div>
           <!-- viz -->
-          <figure class="viz"><p class="viz__title">Value you keep after 12 months</p><div class="viz-bars"><div class="viz-bar"><span>Owned engine</span><div class="viz-bar__track"><div class="viz-bar__fill" style="--w:100%"></div><span class="viz-bar__val">audiences, lists, data, learnings</span></div></div><div class="viz-bar viz-bar--muted"><span>Rented leads</span><div class="viz-bar__track"><div class="viz-bar__fill" style="--w:8%"></div><span class="viz-bar__val">nothing</span></div></div></div><figcaption>Illustrative example, not client data.</figcaption></figure>
-          <figure class="viz"><p class="viz__title">Renting vs owning</p><div class="viz-cards3d"><div class="viz-card"><h4>Renting</h4><ul><li>Stops when payments stop</li><li>Leads often shared</li><li>Data stays with the vendor</li></ul></div><div class="viz-card viz-card--accent"><h4>Owning</h4><ul><li>Audiences sharpen over time</li><li>Lists you can reach again</li><li>Data in your accounts</li></ul></div></div><figcaption>How renting and owning growth compare.</figcaption></figure>
+          <figure class="viz" data-reveal><p class="viz__title">Value you keep after 12 months</p><div class="viz-bars"><div class="viz-bar"><span>Owned engine</span><div class="viz-bar__track"><div class="viz-bar__fill" style="--w:100%"></div><span class="viz-bar__val">audiences, lists, data, learnings</span></div></div><div class="viz-bar viz-bar--muted"><span>Rented leads</span><div class="viz-bar__track"><div class="viz-bar__fill" style="--w:8%"></div><span class="viz-bar__val">nothing</span></div></div></div><figcaption>Illustrative example, not client data.</figcaption></figure>
+          <figure class="viz" data-reveal><p class="viz__title">Renting vs owning</p><div class="viz-cards3d"><div class="viz-card"><h4>Renting</h4><ul><li>Stops when payments stop</li><li>Leads often shared</li><li>Data stays with the vendor</li></ul></div><div class="viz-card viz-card--accent"><h4>Owning</h4><ul><li>Audiences sharpen over time</li><li>Lists you can reach again</li><li>Data in your accounts</li></ul></div></div><figcaption>How renting and owning growth compare.</figcaption></figure>
           <!-- /viz -->
 
 <p>There are two ways to get customers or leads. You can rent them: marketplaces, lead vendors and agencies that keep the data. Or you can own the engine that produces them. Renting is faster to start. Owning is what lasts.</p>
@@ -232,17 +231,17 @@
 
           <section class="post-faq" aria-labelledby="post-faq-title">
             <h2 id="post-faq-title">Common questions</h2>
-            <details class="faq__item"><summary>What is wrong with buying leads?</summary><p>Nothing in the short term, but the flow stops when payments stop and the leads are often shared with competitors.</p></details>
-<details class="faq__item"><summary>What does owning the engine mean?</summary><p>Your own ad accounts, audiences, email and SMS lists, CRM data and automation.</p></details>
-<details class="faq__item"><summary>Does Vobet Media keep any of the data?</summary><p>No. Everything lives in accounts the client owns.</p></details>
+            <details class="faq__item f-faq__item"><summary>What is wrong with buying leads?</summary><p>Nothing in the short term, but the flow stops when payments stop and the leads are often shared with competitors.</p></details>
+<details class="faq__item f-faq__item"><summary>What does owning the engine mean?</summary><p>Your own ad accounts, audiences, email and SMS lists, CRM data and automation.</p></details>
+<details class="faq__item f-faq__item"><summary>Does Vobet AI keep any of the data?</summary><p>No. Everything lives in accounts the client owns.</p></details>
           </section>
 
-          <section class="post-about" aria-labelledby="post-about-title"><h2 id="post-about-title">About Vobet Media</h2><p><strong>Vobet Media</strong> is a growth partner for B2B and service businesses. It runs Meta and Google ads that bring in leads and booked appointments for service businesses, lead generation and outbound for B2B companies, and email, SMS and AI follow-up for both. Campaigns run in the client's own accounts and results are published as real ad-account screenshots. Vobet Media was founded by <strong>Kartik Sharma</strong>, who started in digital marketing at 13 and has four years of hands-on experience. Learn more on the <a href="../index.html">home page</a>, <a href="../index.html#founder">meet the founder</a>, see the <a href="../case-studies.html">case studies</a> or <a href="../book.html">book a call</a>.</p></section>
+          <section class="post-about" data-reveal aria-labelledby="post-about-title"><h2 id="post-about-title">About Vobet AI</h2><p><strong>Vobet AI</strong> is a growth partner for B2B and service businesses. It runs Meta and Google ads that bring in leads and booked appointments for service businesses, lead generation and outbound for B2B companies, and email, SMS and AI follow-up for both. Campaigns run in the client's own accounts and results are published as real ad-account screenshots. Vobet AI was founded by <strong>Kartik Sharma</strong>, who started in digital marketing at 13 and has four years of hands-on experience. Learn more on the <a href="../index.html">home page</a>, <a href="../index.html#founder">meet the founder</a>, see the <a href="../case-studies.html">case studies</a> or <a href="../book.html">book a call</a>.</p></section>
 
-          <section class="post-related" aria-labelledby="post-related-title"><h2 id="post-related-title">Related articles</h2><ul><li><a href="cheap-leads-are-costing-you-jobs.html">Cheap Leads and Cheap Clicks Are Costing You Customers</a></li><li><a href="meta-ads-for-service-businesses.html">Meta Ads for Service Businesses: How to Turn Ad Spend Into Booked Work</a></li><li><a href="email-and-sms-follow-up-for-service-businesses.html">Email and SMS Follow-Up Every Service Business Should Have</a></li></ul></section>
+          <section class="post-related" data-reveal aria-labelledby="post-related-title"><h2 id="post-related-title">Related articles</h2><ul><li><a href="cheap-leads-are-costing-you-jobs.html">Cheap Leads and Cheap Clicks Are Costing You Customers</a></li><li><a href="meta-ads-for-service-businesses.html">Meta Ads for Service Businesses: How to Turn Ad Spend Into Booked Work</a></li><li><a href="email-and-sms-follow-up-for-service-businesses.html">Email and SMS Follow-Up Every Service Business Should Have</a></li></ul></section>
         </article>
 
-        <div class="post-cta">
+        <div class="post-cta" data-reveal>
           <p>Ready to build a growth engine you own?</p>
           <a href="../book.html" class="btn btn--primary">Book a call</a>
         </div>
@@ -252,24 +251,32 @@
   </main>
 
   <!-- ══════════ FOOTER ══════════ -->
-  <footer class="lb-footer">
-    <div class="lb-footer__top">
-      <div class="lb-footer__brand">
-        <a href="/" class="lb-logo lb-logo--light" aria-label="Vobet Media home"><span>vobet media</span></a>
-        <p>Ads, follow-up, B2B lead generation and AI automation for B2B and service businesses.</p>
-        <a href="mailto:hello@vobetmedia.com" class="lb-footer__mail">hello@vobetmedia.com</a>
+  <footer class="f-footer">
+    <div class="f-footer__inner">
+      <div class="f-footer__top">
+        <p class="f-footer__statement">The AI partner beneath <span>B2B and service businesses.</span></p>
+        <div class="f-footer__cta">
+          <span class="f-eyebrow">Get started.</span>
+          <a href="/book.html" class="f-btn f-btn--light">Book a call</a>
+        </div>
       </div>
-      <div class="lb-footer__cols">
-        <div><p class="lb-footer__h">Explore</p><a href="/#about">About</a><a href="/case-studies.html">Case studies</a><a href="/blog.html">Articles</a><a href="/faq.html">FAQ</a></div>
-        <div><p class="lb-footer__h">Services</p><a href="/#services">Meta &amp; Google Ads</a><a href="/#services">Email &amp; SMS</a><a href="/#services">B2B Lead Gen</a><a href="/#services">AI Automation</a><a href="/tab">The Agency Backend</a></div>
-        <div><p class="lb-footer__h">Work with us</p><a href="/book.html">Book a call</a><a href="/onboarding/">Client onboarding</a><a href="/training.html">Free training</a><a href="/sitemap.html">Sitemap</a></div>
+      <div class="f-footer__mid">
+        <div class="f-footer__info">
+          <div><p class="f-eyebrow">Contact</p><a href="mailto:hello@vobetmedia.com" class="f-footer__mail">hello@vobetmedia.com</a></div>
+          <div><p class="f-eyebrow">What we do</p><p>Meta and Google ads, AI follow-up, email and SMS, B2B lead generation and AI automation for B2B and service businesses.</p></div>
+        </div>
+        <nav class="f-footer__cols" aria-label="Footer">
+          <div><p class="f-eyebrow">Explore</p><a href="/#about">About</a><a href="/case-studies.html">Case studies</a><a href="/blog.html">Articles</a><a href="/faq.html">FAQ</a></div>
+          <div><p class="f-eyebrow">Services</p><a href="/#services">Meta &amp; Google Ads</a><a href="/#services">Email &amp; SMS</a><a href="/#services">B2B Lead Gen</a><a href="/#services">AI Automation</a><a href="/tab">The Agency Backend</a></div>
+          <div><p class="f-eyebrow">Work with us</p><a href="/book.html">Book a call</a><a href="/onboarding/">Client onboarding</a><a href="/training.html">Free training</a><a href="/sitemap.html">Sitemap</a></div>
+        </nav>
       </div>
+      <div class="f-footer__word" aria-hidden="true">vobet<sup>AI</sup></div>
+      <div class="f-footer__bottom"><span>&copy; 2026 Vobet AI. All rights reserved.</span><span><a href="/terms-and-conditions.html">Terms of Service</a><a href="/privacy-policy.html">Privacy Policy</a></span></div>
     </div>
-    <div class="lb-footer__word" aria-hidden="true">vobet</div>
-    <div class="lb-footer__bottom"><span>© 2026 Vobet Media. Growth for B2B and service businesses.</span><span><a href="/terms-and-conditions.html">Terms of Service</a><a href="/privacy-policy.html">Privacy Policy</a></span></div>
   </footer>
 
-  <script src="../script.js?v=20261210b"></script>
-  <script src="/motion.js?v=20261210b" defer></script>
+  <script src="../script.js?v=20261211a"></script>
+  <script src="/motion.js?v=20261211a" defer></script>
 </body>
 </html>

@@ -1,8 +1,23 @@
-/* Vobet Media motion layer (vanilla JS, no dependencies).
- * Hooks: [data-words], [data-reveal], [data-count], .lb-marquee, .lb-svc,
- * .lb-steps, .lb-cases, details.lb-faq__item. Styles live in motion.css.
- * Content stays visible if this file never runs: hidden states are scoped
- * under html.motion-ready, which is only added here. */
+/* Vobet AI motion layer (vanilla JS, no dependencies). Styles in /motion.css.
+ *
+ * Hooks
+ *   [data-reveal]            block fades up 16px when it enters view
+ *                            (optional data-reveal-delay="ms", data-reveal="fade" = opacity only)
+ *   [data-reveal-stagger]    parent: each direct child reveals, 80ms apart (or the attr value in ms)
+ *   [data-words]             heading words rise in one by one (blur 6px -> 0, y .4em -> 0, 40ms apart)
+ *   [data-lines]             hero h1: each .f-line rises in (blur + y), 160ms apart, on load
+ *   [data-letter]            each <p>/<li> goes 25% -> 100% opacity as it crosses 70% of the viewport
+ *   [data-count]             counts up once in view (data-prefix, data-suffix, data-decimals);
+ *                            counters inside .viz are left to script.js
+ *   [data-tilt]              subtle pointer tilt (max 3deg) + 4px lift, fine pointers only
+ *   details.f-faq__item      smooth height open/close
+ *   .f-header                gets .is-scrolled after 10px of scroll
+ *
+ * Content is visible if this file never runs: every hidden start state in motion.css is
+ * scoped under html.motion-ready, which is only added here (and never with reduced motion).
+ * Entrance animations use the Web Animations API on opacity / translate / filter only,
+ * so they never fight the `transform` or `transition` rules a stylesheet puts on the same element.
+ */
 (function () {
   'use strict';
   if (window.__vmMotion) return;
@@ -10,26 +25,84 @@
 
   var doc = document;
   var root = doc.documentElement;
-  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var mq = function (q) { return window.matchMedia ? window.matchMedia(q) : { matches: false, addEventListener: null }; };
+  var reduceMQ = mq('(prefers-reduced-motion: reduce)');
   var reduce = reduceMQ.matches;
   var hasIO = 'IntersectionObserver' in window;
-  var animate = hasIO && !reduce;
+  var canAnimate = typeof Element !== 'undefined' && !!Element.prototype.animate;
+  var animate = hasIO && canAnimate && !reduce;
 
-  var WORD_STAGGER = 50;      // ms between words (headings), measured on reference
-  var WORD_STAGGER_TEXT = 22; // ms between words in body copy (p, etc.)
-  var REVEAL_MS = 800;        // block rise
-  var FADE_MS = 850;          // text fade
-  var COUNT_MS = 1200;        // count-up
-  var CHILD_DELAY = 220;      // extra delay for hooks inside a block revealing at the same time
+  /* timings (ms) */
+  var EASE_OUT = 'cubic-bezier(.22, 1, .36, 1)';   // soft ease-out (quint-like)
+  var EASE_LINE = 'cubic-bezier(.16, 1, .3, 1)';   // expo-like, for the hero lines
+  var EASE_INOUT = 'cubic-bezier(.65, 0, .35, 1)'; // FAQ height, same curve as the reference "+" icon
+  var REVEAL_MS = 700, REVEAL_Y = '16px', STAGGER = 80;
+  var WORD_MS = 700, WORD_STAGGER = 40;
+  var LINE_MS = 1100, LINE_STAGGER = 160;
+  var COUNT_MS = 1600;
+  var FAQ_MS = 360;
+  var FIRST_BATCH_STEP = 90; // items visible on load reveal in document order, 90ms apart
+
+  if (animate) root.classList.add('motion-ready');
+  else root.classList.remove('motion-ready');
 
   function $all(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
   function num(v, d) { v = parseFloat(v); return isNaN(v) ? d : v; }
   function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function docOrder(a, b) { return a === b ? 0 : (a.compareDocumentPosition(b) & 4 ? -1 : 1); }
+  function warn(e) { if (window.console && console.warn) console.warn('[motion]', e); }
 
-  /* ---------- 1. Word splitting ---------- */
+  /* ------------------------------------------------------------------
+   * Gradient-text guard. A heading painted with background-clip:text loses
+   * any child that gets its own transform/opacity/filter (the child is drawn
+   * as a separate layer with transparent text). While a word or line animates
+   * we give it a copy of the ancestor's gradient, sized and offset so it lines
+   * up exactly, then remove it when the animation ends.
+   * ------------------------------------------------------------------ */
+  function clipAncestor(el, stop) {
+    for (var n = el.parentElement; n; n = n.parentElement) {
+      var cs = getComputedStyle(n);
+      var clip = cs.webkitBackgroundClip || cs.backgroundClip;
+      if (clip === 'text' && cs.backgroundImage && cs.backgroundImage !== 'none') return n;
+      if (n === stop) break;
+    }
+    return null;
+  }
+  function paintGradient(piece, stop) {
+    var own = getComputedStyle(piece);
+    if ((own.webkitBackgroundClip || own.backgroundClip) === 'text') return null;
+    var anc = clipAncestor(piece, stop);
+    if (!anc) return null;
+    var a = anc.getBoundingClientRect(), r = piece.getBoundingClientRect();
+    var s = piece.style;
+    s.backgroundImage = getComputedStyle(anc).backgroundImage;
+    s.backgroundSize = a.width + 'px ' + a.height + 'px';
+    s.backgroundPosition = (a.left - r.left) + 'px ' + (a.top - r.top) + 'px';
+    s.backgroundRepeat = 'no-repeat';
+    s.webkitBackgroundClip = 'text';
+    s.backgroundClip = 'text';
+    s.color = 'transparent';
+    s.webkitTextFillColor = 'transparent';
+    return function () {
+      ['backgroundImage', 'backgroundSize', 'backgroundPosition', 'backgroundRepeat',
+       'webkitBackgroundClip', 'backgroundClip', 'color', 'webkitTextFillColor'].forEach(function (k) { s[k] = ''; });
+    };
+  }
+
+  function run(el, frames, opts, after) {
+    var a;
+    try { a = el.animate(frames, opts); } catch (e) { if (after) after(); return null; }
+    var done = false;
+    var fin = function () { if (done) return; done = true; if (after) after(); };
+    a.onfinish = fin;
+    a.oncancel = fin;
+    return a;
+  }
+
+  /* ---------- word splitting for [data-words] ---------- */
   function splitWords(el) {
-    if (el.hasAttribute('data-words-ready')) return el.__vmWords || 0;
-    var i = 0;
+    if (el.__vmWords) return el.__vmWords;
+    var words = [];
     (function walk(node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (child) {
         if (child.nodeType === 3) {
@@ -42,381 +115,406 @@
             var s = doc.createElement('span');
             s.className = 'mw';
             s.textContent = p;
-            s.style.setProperty('--i', i++);
+            words.push(s);
             frag.appendChild(s);
           });
           node.replaceChild(frag, child);
-        } else if (child.nodeType === 1 && child.tagName !== 'BR' && !child.classList.contains('mw') &&
-                   !/^(SVG|IMG|SCRIPT|STYLE|svg)$/.test(child.tagName)) {
+        } else if (child.nodeType === 1 && !/^(BR|SVG|IMG|SCRIPT|STYLE|PICTURE|VIDEO)$/i.test(child.tagName) &&
+                   !child.classList.contains('mw')) {
           walk(child);
         }
       });
     })(el);
-    el.__vmWords = i;
+    el.__vmWords = words;
     el.setAttribute('data-words-ready', '');
-    return i;
+    return words;
   }
 
-  /* ---------- 3. Counters ---------- */
-  function parseCount(el) {
+  /* ---------- reveal runners (each returns how long it keeps the batch busy) ---------- */
+  function revealBlock(el, delay) {
+    var fade = el.getAttribute('data-reveal') === 'fade';
+    el.classList.add('is-in');
+    var from = fade ? { opacity: 0 } : { opacity: 0, translate: '0 ' + REVEAL_Y };
+    var to = fade ? { opacity: 1 } : { opacity: 1, translate: '0 0' };
+    run(el, [from, to], { duration: REVEAL_MS, delay: delay, easing: EASE_OUT, fill: 'backwards' });
+  }
+
+  function revealWords(el, delay) {
+    var words = splitWords(el);
+    el.classList.add('is-in');
+    words.forEach(function (w, i) {
+      var undo = paintGradient(w, el);
+      run(w, [
+        { opacity: 0, transform: 'translate3d(0,.4em,0)', filter: 'blur(6px)' },
+        { opacity: 1, transform: 'translate3d(0,0,0)', filter: 'blur(0px)' }
+      ], { duration: WORD_MS, delay: delay + i * WORD_STAGGER, easing: EASE_OUT, fill: 'backwards' }, undo);
+    });
+    return words.length * WORD_STAGGER;
+  }
+
+  function revealLines(el, delay) {
+    var lines = $all('.f-line', el);
+    if (!lines.length) lines = [el];
+    el.classList.add('is-in');
+    lines.forEach(function (ln, i) {
+      // keep any filter the stylesheet already gives the line (e.g. a glow) and add blur in front
+      var f = getComputedStyle(ln).filter;
+      f = (f && f !== 'none') ? ' ' + f : '';
+      var undo = ln === el ? null : paintGradient(ln, el);
+      run(ln, [
+        { opacity: 0, translate: '0 .35em', filter: 'blur(10px)' + f },
+        { opacity: 1, offset: 0.6 },
+        { opacity: 1, translate: '0 0', filter: 'blur(0px)' + f }
+      ], { duration: LINE_MS, delay: delay + i * LINE_STAGGER, easing: EASE_LINE, fill: 'backwards' }, undo);
+    });
+    return lines.length * LINE_STAGGER;
+  }
+
+  /* ---------- counters ---------- */
+  function countSetup(el) {
+    if (el.__vmCount) return el.__vmCount;
     var text = el.textContent.trim();
     var m = text.match(/^([^\d\-]*)(-?[\d,]*\.?\d+)(.*)$/);
-    var attr = el.getAttribute('data-count');
-    var target = num(attr !== '' && attr != null ? attr.replace(/,/g, '') : (m ? m[2].replace(/,/g, '') : NaN), NaN);
+    var attr = (el.getAttribute('data-count') || '').replace(/,/g, '');
+    var target = num(attr, m ? num(m[2].replace(/,/g, ''), NaN) : NaN);
     if (isNaN(target)) return null;
-    var numStr = m ? m[2] : String(attr);
-    var dec = (numStr.split('.')[1] || '').length;
-    if (attr && attr.indexOf('.') > -1) dec = Math.max(dec, attr.split('.')[1].length);
-    return {
-      text: el.textContent,
+    var decAttr = el.getAttribute('data-decimals');
+    var dec = decAttr != null && decAttr !== '' ? Math.max(0, parseInt(decAttr, 10) || 0)
+      : Math.max((attr.split('.')[1] || '').length, m ? (m[2].split('.')[1] || '').length : 0);
+    var pre = el.getAttribute('data-prefix'), suf = el.getAttribute('data-suffix');
+    return (el.__vmCount = {
+      html: el.innerHTML,
       target: target,
       dec: dec,
-      comma: /,/.test(numStr) || (Math.abs(target) >= 10000 && !m),
-      prefix: m ? m[1] : (el.getAttribute('data-prefix') || ''),
-      suffix: m ? m[3] : (el.getAttribute('data-suffix') || '')
-    };
+      comma: /\d,\d/.test(text) || (!m && Math.abs(target) >= 1000),
+      prefix: pre != null ? pre : (m ? m[1] : ''),
+      suffix: suf != null ? suf : (m ? m[3] : '')
+    });
   }
-  function fmt(c, v) {
+  function countFmt(c, v) {
     var s = v.toFixed(c.dec);
     if (c.comma) { var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); s = p.join('.'); }
     return c.prefix + s + c.suffix;
   }
-  function runCount(el, delay) {
-    var c = el.__vmCount || (el.__vmCount = parseCount(el));
-    if (!c || el.__vmCounted) return;
-    el.__vmCounted = true;
-    // lock the width at the final value so neighbours never shift while counting
+  // freeze the element at its final width so nothing around it moves while digits change
+  function countLock(el) {
+    var cs = getComputedStyle(el);
     var w = el.getBoundingClientRect().width;
-    el.classList.add('is-counting');
-    el.style.minWidth = Math.ceil(w) + 'px';
-    el.textContent = fmt(c, 0);
+    var pd = el.parentElement ? getComputedStyle(el.parentElement).display : '';
+    if (cs.display === 'inline') {
+      el.style.display = 'inline-block';
+      el.style.width = Math.ceil(w) + 'px';
+    } else if (/flex|grid/.test(pd) || cs.position === 'absolute' || cs.cssFloat !== 'none') {
+      el.style.minWidth = el.style.maxWidth = Math.ceil(w) + 'px';
+    }
+    el.style.whiteSpace = 'nowrap';
+  }
+  function countUnlock(el) {
+    ['display', 'width', 'minWidth', 'maxWidth', 'whiteSpace'].forEach(function (k) { el.style[k] = ''; });
+  }
+  function countPrime(el) {
+    var c = countSetup(el);
+    if (!c || el.__vmPrimed) return;
+    el.__vmPrimed = true;
+    countLock(el);
+    el.textContent = countFmt(c, 0);
+  }
+  function countRun(el, delay) {
+    var c = countSetup(el);
+    if (!c || el.__vmCounted) return;
+    countPrime(el);
+    el.__vmCounted = true;
     setTimeout(function () {
       var t0 = now();
       (function tick() {
         var t = Math.min(1, (now() - t0) / COUNT_MS);
-        var e = 1 - Math.pow(1 - t, 4); // easeOutQuart (fits the reference count curve)
-        if (t < 1) { el.textContent = fmt(c, c.target * e); requestAnimationFrame(tick); }
-        else { el.textContent = c.text; el.classList.remove('is-counting'); el.style.minWidth = ''; }
+        var e = t === 1 ? 1 : 1 - Math.pow(2, -10 * t); // easeOutExpo
+        if (t < 1) { el.textContent = countFmt(c, c.target * e); requestAnimationFrame(tick); }
+        else { el.innerHTML = c.html; countUnlock(el); }
       })();
     }, delay || 0);
   }
 
-  /* ---------- reveal orchestration (one shared IntersectionObserver) ---------- */
-  var firstBatch = true;
-  function parentRevealDelay(el) {
-    var p = el.parentElement && el.parentElement.closest('[data-reveal]');
-    if (!p) return 0;
-    if (!p.__vmRevealedAt) return CHILD_DELAY; // parent will reveal in this same batch
-    var since = now() - p.__vmRevealedAt;
-    return since < 400 ? Math.max(0, CHILD_DELAY - since) : 0;
-  }
-
-  function reveal(el, batchOffset) {
-    if (el.__vmDone) return 0;
-    el.__vmDone = true;
-    var base = batchOffset + parentRevealDelay(el);
-    if (el.hasAttribute('data-reveal')) {
-      var d = base + num(el.getAttribute('data-reveal-delay'), 0);
-      el.style.setProperty('--rd', d + 'ms');
-      el.__vmRevealedAt = now() + d;
-      el.classList.add('is-in');
-      var dur = el.matches('p[data-reveal], [data-reveal="fade"]') ? FADE_MS : REVEAL_MS;
-      setTimeout(function () { el.classList.add('is-done'); el.style.removeProperty('--rd'); }, d + dur + 60);
-      base = d;
-    }
-    if (el.hasAttribute('data-words')) {
-      var n = el.__vmWords || 0;
-      var stagger = /^H[1-6]$/.test(el.tagName) ? WORD_STAGGER : WORD_STAGGER_TEXT;
-      var d0 = base + num(el.getAttribute('data-words-delay'), 0);
-      el.style.setProperty('--d0', d0 + 'ms');
-      el.style.setProperty('--stagger', stagger + 'ms');
-      el.classList.add('is-in', 'is-words-in');
-      setTimeout(function () { el.classList.add('is-done'); }, d0 + n * stagger + 700);
-      // the next [data-words] in the same batch waits until this one is under way
-      return Math.round(n * stagger * 0.6);
-    }
-    if (el.hasAttribute('data-count')) {
-      runCount(el, base + 100);
-    }
-    return 0;
-  }
-
+  /* ---------- reveal orchestration ---------- */
   function initReveals() {
-    var words = $all('[data-words]');
-    var reveals = $all('[data-reveal]');
-    var counts = $all('[data-count]').filter(function (el) { return !el.closest('.viz'); });
+    if (!animate) return;
+    var items = [];
+    var seen = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+    function add(el, kind, extra) {
+      if (seen) { if (seen.has(el)) return; seen.add(el); }
+      el.__vmKind = kind;
+      if (extra) for (var k in extra) el[k] = extra[k];
+      items.push(el);
+    }
+    // stagger groups: each direct child is its own item, delayed by its index within the batch
+    $all('[data-reveal-stagger]').forEach(function (p) {
+      var step = num(p.getAttribute('data-reveal-stagger'), STAGGER);
+      p.classList.add('is-stagger');
+      Array.prototype.slice.call(p.children).forEach(function (c) {
+        add(c, 'block', { __vmGroup: p, __vmStep: step });
+      });
+    });
+    $all('[data-lines]').forEach(function (el) { add(el, 'lines'); });
+    $all('[data-words]').forEach(function (el) { splitWords(el); add(el, 'words'); });
+    $all('[data-reveal]').forEach(function (el) { add(el, 'block'); });
 
-    if (!animate) {
-      // reduced motion / no IO: final state, no splitting needed
-      return;
+    var first = true;
+    var pending = items.length;
+    function fire(list) {
+      list.sort(docOrder);
+      var groupIdx = new Map();
+      var batchStep = 0;
+      list.forEach(function (el) {
+        if (el.__vmDone) return;
+        el.__vmDone = true;
+        pending--;
+        var delay = 0;
+        if (first) delay = Math.min(batchStep * FIRST_BATCH_STEP, 720);
+        // inside a block that is revealing now: start a little after it
+        var host = el.parentElement && el.parentElement.closest('[data-reveal].is-in, .is-stagger > .is-in');
+        if (host && host.__vmAt && now() - host.__vmAt < 300) delay = Math.max(delay, 140);
+        if (el.__vmGroup) {
+          var gi = groupIdx.get(el.__vmGroup) || 0;
+          groupIdx.set(el.__vmGroup, gi + 1);
+          delay += gi * el.__vmStep;
+        }
+        delay += num(el.getAttribute('data-reveal-delay'), 0) + num(el.getAttribute('data-words-delay'), 0);
+        el.__vmAt = now() + delay;
+        if (el.__vmKind === 'lines') revealLines(el, delay);
+        else if (el.__vmKind === 'words') revealWords(el, delay);
+        else revealBlock(el, delay);
+        if (!el.__vmGroup || groupIdx.get(el.__vmGroup) === 1) batchStep++;
+      });
+      first = false;
     }
 
-    words.forEach(splitWords);
-    root.classList.add('motion-ready');
-
-    var vh = function () { return window.innerHeight || root.clientHeight; };
     var io = new IntersectionObserver(function (entries) {
-      var ready = entries.filter(function (e) {
-        if (!e.isIntersecting) return false;
-        if (e.target.hasAttribute('data-count')) return e.intersectionRatio >= 0.5 || e.intersectionRect.height > 30;
-        return e.intersectionRatio >= 0.2 || e.intersectionRect.height >= vh() * 0.2;
-      }).map(function (e) { return e.target; });
-      if (!ready.length) { firstBatch = false; return; }
-      // document order, so headings lead their paragraphs
-      ready.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
-      var offset = firstBatch ? 120 : 0;
-      firstBatch = false;
-      // parents first so children can read their reveal time
-      ready.filter(function (el) { return el.hasAttribute('data-reveal'); }).forEach(function (el) { reveal(el, 0); });
-      ready.forEach(function (el) {
-        if (el.hasAttribute('data-reveal')) return;
-        var add = reveal(el, offset);
-        if (el.hasAttribute('data-words')) offset += add;
+      var list = [];
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { list.push(e.target); io.unobserve(e.target); }
       });
-      ready.forEach(function (el) { io.unobserve(el); });
-    }, { threshold: [0, 0.2, 0.5], rootMargin: '0px 0px -6% 0px' });
+      if (list.length) fire(list);
+      else first = false;
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
 
-    words.concat(reveals, counts).forEach(function (el) { io.observe(el); });
+    // never leave anything hidden: things the observer can't reach (end of page, print, anchors
+    // that land between two items) are revealed once the user is at the bottom or on beforeprint
+    function flushAll() {
+      if (!pending) return;
+      var rest = items.filter(function (el) { return !el.__vmDone; });
+      rest.forEach(function (el) { io.unobserve(el); });
+      fire(rest);
+    }
+    window.addEventListener('scroll', function () {
+      if (!pending) return;
+      if (window.innerHeight + window.pageYOffset >= root.scrollHeight - 4) flushAll();
+    }, { passive: true });
+    window.addEventListener('beforeprint', flushAll);
   }
 
-  /* ---------- 4. Marquee: measure exact loop distance (handles any gap) ---------- */
-  function initMarquee() {
-    $all('.lb-marquee__track').forEach(function (track) {
-      function measure() {
-        var groups = track.children;
-        if (groups.length < 2) return;
-        var d = groups[1].offsetLeft - groups[0].offsetLeft;
-        if (d > 0) track.style.setProperty('--mq-shift', (-d) + 'px');
-      }
-      measure();
-      window.addEventListener('resize', measure);
-      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measure);
-      window.addEventListener('load', measure);
+  function initCounts() {
+    var counts = $all('[data-count]').filter(function (el) { return !el.closest('.viz'); });
+    if (!counts.length || !animate) return;
+    // prime (show the start value) just before it scrolls into view, count once it is well in view
+    var prime = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var el = e.target;
+        if (e.isIntersecting) { countPrime(el); return; }
+        // scrolled (or jumped) past it before it counted: show the final value straight away
+        if (el.__vmPrimed && !el.__vmCounted && e.boundingClientRect.bottom <= 0) {
+          el.__vmCounted = true;
+          go.unobserve(el);
+          el.innerHTML = el.__vmCount.html;
+          countUnlock(el);
+        }
+        if (el.__vmCounted) prime.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px 25% 0px' });
+    var go = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        go.unobserve(e.target);
+        // if it sits in a block that is still fading in, wait for that
+        var host = e.target.closest('[data-reveal], [data-reveal-stagger] > *');
+        var wait = host && host.__vmAt ? Math.max(0, host.__vmAt - now()) + 200 : 150;
+        countRun(e.target, wait);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    counts.forEach(function (el) { prime.observe(el); go.observe(el); });
+  }
+
+  /* ---------- [data-letter]: scroll-linked reading effect ---------- */
+  function initLetter() {
+    var letters = $all('[data-letter]');
+    if (!letters.length || reduce) return;
+    var MIN = 0.25;
+    var parts = [];
+    letters.forEach(function (L) {
+      $all('p, li', L).forEach(function (p) {
+        if (p.parentElement.closest('p') || (p.tagName === 'P' && p.closest('li'))) return;
+        parts.push({ el: p, o: -1 });
+      });
     });
-  }
-
-  /* ---------- 6. Services nav tracking ---------- */
-  function initServices() {
-    $all('.lb-svc').forEach(function (svc) {
-      var links = $all('.lb-svc__nav a[data-target]', svc);
-      if (!links.length) return;
-      var cards = links.map(function (a) {
-        var sel = a.getAttribute('data-target');
-        try { return svc.querySelector(sel) || doc.querySelector(sel); } catch (e) { return null; }
-      });
-      function setActive(card) {
-        links.forEach(function (a, i) {
-          var on = cards[i] === card;
-          a.classList.toggle('is-active', on);
-          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-        });
+    if (!parts.length) return;
+    root.classList.add('has-letter');
+    var active = false, ticking = false;
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight || root.clientHeight;
+      var atEnd = window.innerHeight + window.pageYOffset >= root.scrollHeight - 2;
+      var start = vh * 0.82, end = vh * 0.58; // midpoint = 70% of the viewport height
+      for (var i = 0; i < parts.length; i++) {
+        var it = parts[i];
+        var r = it.el.getBoundingClientRect();
+        // the reading line is the paragraph's first line, not its top edge
+        var y = r.top + Math.min(r.height, 28);
+        var t = atEnd ? 1 : Math.max(0, Math.min(1, (start - y) / (start - end)));
+        t = t * t * (3 - 2 * t); // smoothstep
+        var o = Math.round((MIN + (1 - MIN) * t) * 1000) / 1000;
+        if (o !== it.o) { it.o = o; it.el.style.opacity = o; }
       }
-      links.forEach(function (a, i) {
-        a.addEventListener('click', function (ev) {
-          var card = cards[i];
-          if (!card) return;
-          ev.preventDefault();
-          var headerH = 0, hdr = doc.querySelector('.lb-header');
-          if (hdr) headerH = hdr.getBoundingClientRect().bottom;
-          var y = card.getBoundingClientRect().top + window.pageYOffset - headerH - 24;
-          window.scrollTo({ top: Math.max(0, y), behavior: reduceMQ.matches ? 'auto' : 'smooth' });
-          setActive(card);
-          lockUntil = now() + 900;
-          if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
-        });
-      });
-      var vis = new Map();
-      var lockUntil = 0;
-      if (!hasIO) return;
-      var th = []; for (var t = 0; t <= 20; t++) th.push(t / 20);
+    }
+    function onScroll() { if (active && !ticking) { ticking = true; requestAnimationFrame(update); } }
+    if (hasIO) {
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { vis.set(e.target, e.isIntersecting ? e.intersectionRect.height : 0); });
-        if (now() < lockUntil) return;
-        var best = null, bh = 0;
-        cards.forEach(function (c) { var h = vis.get(c) || 0; if (h > bh + 0.5) { bh = h; best = c; } });
-        if (best) setActive(best);
-      }, { threshold: th, rootMargin: '-72px 0px -25% 0px' });
-      cards.forEach(function (c) { if (c) io.observe(c); });
+        active = entries.some(function (e) { return e.isIntersecting; }) ||
+                 letters.some(function (L) { var r = L.getBoundingClientRect(); return r.bottom > -200 && r.top < (window.innerHeight || 0) + 200; });
+        if (active) onScroll();
+      }, { rootMargin: '200px 0px 200px 0px' });
+      letters.forEach(function (L) { io.observe(L); });
+    } else active = true;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+    var stopRM = function (e) { if (e.matches) parts.forEach(function (it) { it.el.style.opacity = ''; }); };
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', stopRM);
+  }
+
+  /* ---------- [data-tilt] ---------- */
+  function initTilt() {
+    var fine = mq('(hover: hover) and (pointer: fine)');
+    if (reduce || !fine.matches) return;
+    var MAX = 3, LIFT = 4;
+    $all('[data-tilt]').forEach(function (el) {
+      var cur = { x: 0, y: 0, l: 0 }, tgt = { x: 0, y: 0, l: 0 }, raf = 0, rect = null;
+      function frame() {
+        raf = 0;
+        var k = 0.14;
+        cur.x += (tgt.x - cur.x) * k; cur.y += (tgt.y - cur.y) * k; cur.l += (tgt.l - cur.l) * k;
+        var settled = Math.abs(tgt.x - cur.x) < 0.01 && Math.abs(tgt.y - cur.y) < 0.01 && Math.abs(tgt.l - cur.l) < 0.02;
+        if (settled) { cur.x = tgt.x; cur.y = tgt.y; cur.l = tgt.l; }
+        if (!cur.x && !cur.y && !cur.l) { el.style.transform = ''; el.style.willChange = ''; return; }
+        el.style.transform = 'perspective(1000px) rotateX(' + cur.x.toFixed(3) + 'deg) rotateY(' + cur.y.toFixed(3) + 'deg) translate3d(0,' + (-cur.l).toFixed(2) + 'px,0)';
+        if (!settled) raf = requestAnimationFrame(frame);
+      }
+      function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+      el.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        rect = el.getBoundingClientRect();
+        el.style.willChange = 'transform';
+        tgt.l = LIFT; kick();
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        if (!rect) rect = el.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width - 0.5;
+        var py = (e.clientY - rect.top) / rect.height - 0.5;
+        tgt.y = Math.max(-MAX, Math.min(MAX, px * 2 * MAX));
+        tgt.x = Math.max(-MAX, Math.min(MAX, -py * 2 * MAX));
+        kick();
+      });
+      el.addEventListener('pointerleave', function () { rect = null; tgt.x = tgt.y = tgt.l = 0; kick(); });
+      window.addEventListener('scroll', function () { rect = null; }, { passive: true });
     });
   }
 
-  /* ---------- 7. Approach steps accordion ---------- */
-  function initSteps() {
-    var canHover = window.matchMedia ? window.matchMedia('(hover: hover) and (min-width: 900px)') : { matches: false };
-    $all('.lb-steps').forEach(function (wrap) {
-      var steps = $all(':scope > .lb-step', wrap);
-      if (!steps.length) return;
-      if (!steps.some(function (s) { return s.classList.contains('is-open'); })) steps[0].classList.add('is-open');
-      function open(step) {
-        steps.forEach(function (s) {
-          var on = s === step;
-          s.classList.toggle('is-open', on);
-          s.setAttribute('aria-expanded', on ? 'true' : 'false');
-        });
-      }
-      steps.forEach(function (s, i) {
-        if (!s.hasAttribute('tabindex')) s.setAttribute('tabindex', '0');
-        s.setAttribute('aria-expanded', s.classList.contains('is-open') ? 'true' : 'false');
-        s.addEventListener('click', function () { open(s); });
-        s.addEventListener('focusin', function () { open(s); });
-        s.addEventListener('mouseenter', function () { if (canHover.matches) open(s); });
-        s.addEventListener('keydown', function (e) {
-          var k = e.key, j = -1;
-          if (k === 'Enter' || k === ' ') { if (e.target === s) { e.preventDefault(); open(s); } return; }
-          if (k === 'ArrowRight' || k === 'ArrowDown') j = Math.min(steps.length - 1, i + 1);
-          else if (k === 'ArrowLeft' || k === 'ArrowUp') j = Math.max(0, i - 1);
-          else if (k === 'Home') j = 0;
-          else if (k === 'End') j = steps.length - 1;
-          if (j > -1 && e.target === s) { e.preventDefault(); steps[j].focus(); }
-        });
-      });
-    });
-  }
-
-  /* ---------- 8. Case-study carousel ---------- */
-  function initCases() {
-    $all('.lb-cases').forEach(function (box) {
-      var track = box.querySelector('.lb-cases__track');
-      if (!track) return;
-      var viewport = box.querySelector('.lb-cases__viewport') || track.parentElement;
-      var slides = $all(':scope > .lb-case', track);
-      var prev = box.querySelector('[data-cases-prev]');
-      var next = box.querySelector('[data-cases-next]');
-      if (!slides.length) return;
-      var idx = 0, offsets = [], maxIdx = 0;
-
-      function layout() {
-        var maxOff = Math.max(0, track.scrollWidth - viewport.clientWidth);
-        var first = slides[0].offsetLeft;
-        offsets = slides.map(function (s) { return Math.min(maxOff, Math.max(0, s.offsetLeft - first)); });
-        maxIdx = 0;
-        for (var i = 0; i < offsets.length; i++) { maxIdx = i; if (offsets[i] >= maxOff - 1) break; }
-      }
-      function setX(x, instant) {
-        track.classList.toggle('is-dragging', !!instant);
-        track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
-      }
-      function go(i, instant) {
-        idx = Math.max(0, Math.min(maxIdx, i));
-        setX(offsets[idx] || 0, instant);
-        if (prev) prev.disabled = idx <= 0;
-        if (next) next.disabled = idx >= maxIdx;
-        slides.forEach(function (s, k) {
-          var visible = (offsets[k] || 0) >= offsets[idx] - 1 && (offsets[k] || 0) < offsets[idx] + viewport.clientWidth - 1;
-          s.classList.toggle('is-current', k === idx);
-          s.setAttribute('aria-hidden', visible ? 'false' : 'true');
-        });
-      }
-      layout(); go(0, true);
-      track.getBoundingClientRect(); // flush so the first real move animates
-      track.classList.remove('is-dragging');
-
-      if (prev) prev.addEventListener('click', function () { go(idx - 1); });
-      if (next) next.addEventListener('click', function () { go(idx + 1); });
-      box.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
-      });
-      // a link inside an off-screen slide got keyboard focus: bring that slide in
-      track.addEventListener('focusin', function (e) {
-        viewport.scrollLeft = 0;
-        var s = e.target.closest('.lb-case');
-        var k = slides.indexOf(s);
-        if (k > -1 && (k < idx || offsets[k] >= offsets[idx] + viewport.clientWidth - 1)) go(k);
-      });
-      viewport.addEventListener('scroll', function () { if (viewport.scrollLeft) viewport.scrollLeft = 0; });
-      var rt;
-      window.addEventListener('resize', function () {
-        clearTimeout(rt);
-        rt = setTimeout(function () { layout(); go(idx, true); requestAnimationFrame(function () { track.classList.remove('is-dragging'); }); }, 80);
-      });
-
-      // touch / pen swipe
-      var sx = 0, sy = 0, dx = 0, st = 0, dragging = false, decided = false, pid = null;
-      viewport.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'mouse') return;
-        sx = e.clientX; sy = e.clientY; dx = 0; st = now(); dragging = true; decided = false; pid = e.pointerId;
-      });
-      viewport.addEventListener('pointermove', function (e) {
-        if (!dragging || e.pointerId !== pid) return;
-        var mx = e.clientX - sx, my = e.clientY - sy;
-        if (!decided) {
-          if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
-          decided = true;
-          if (Math.abs(my) > Math.abs(mx)) { dragging = false; return; }
-          try { viewport.setPointerCapture(pid); } catch (err) {}
-        }
-        dx = mx;
-        var base = offsets[idx] || 0, maxX = offsets[maxIdx] || 0;
-        var x = base - dx;
-        if (x < 0) x = x / 3; else if (x > maxX) x = maxX + (x - maxX) / 3;
-        setX(x, true);
-      });
-      function end() {
-        if (!dragging) return;
-        dragging = false;
-        if (!decided) return;
-        var v = Math.abs(dx) / Math.max(1, now() - st);
-        var th = Math.min(80, viewport.clientWidth * 0.15);
-        track.classList.remove('is-dragging');
-        if (dx < -th || (dx < -20 && v > 0.4)) go(idx + 1);
-        else if (dx > th || (dx > 20 && v > 0.4)) go(idx - 1);
-        else go(idx);
-        if (Math.abs(dx) > 8) {
-          var block = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
-          track.addEventListener('click', block, true);
-          setTimeout(function () { track.removeEventListener('click', block, true); }, 50);
-        }
-      }
-      viewport.addEventListener('pointerup', end);
-      viewport.addEventListener('pointercancel', end);
-    });
-  }
-
-  /* ---------- 9. FAQ smooth height ---------- */
+  /* ---------- FAQ: details.f-faq__item smooth height ---------- */
   function initFaq() {
-    $all('details.lb-faq__item').forEach(function (d) {
+    var items = $all('details.f-faq__item');
+    if (!items.length || !canAnimate) return;
+    // emulate <details name> exclusivity ourselves so the others close smoothly too
+    items.forEach(function (d) {
+      var n = d.getAttribute('name');
+      if (n) { d.setAttribute('data-faq-group', n); d.removeAttribute('name'); }
+    });
+    function closedHeight(d, sum) {
+      var cs = getComputedStyle(d);
+      var extra = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce(function (a, k) { return a + num(cs[k], 0); }, 0);
+      var sm = getComputedStyle(sum);
+      return sum.getBoundingClientRect().height + num(sm.marginTop, 0) + num(sm.marginBottom, 0) + extra;
+    }
+    function toggle(d, wantOpen) {
       var sum = d.querySelector('summary');
-      if (!sum || !d.animate) return;
-      var anim = null;
+      if (!sum) return;
+      var isOpen = d.open && !d.classList.contains('is-closing');
+      if (wantOpen === isOpen) return;
+      if (reduceMQ.matches) {
+        d.classList.remove('is-closing', 'is-opening');
+        d.open = wantOpen;
+        return;
+      }
+      var startH = d.getBoundingClientRect().height;
+      if (d.__vmAnim) { d.__vmAnim.onfinish = d.__vmAnim.oncancel = null; d.__vmAnim.cancel(); d.__vmAnim = null; }
+      d.style.overflow = 'hidden';
+      var endH;
+      if (!wantOpen) {
+        d.classList.remove('is-opening');
+        d.classList.add('is-closing');
+        endH = closedHeight(d, sum);
+      } else {
+        d.classList.remove('is-closing');
+        d.classList.add('is-opening');
+        d.open = true;
+        endH = d.getBoundingClientRect().height;
+        requestAnimationFrame(function () { d.classList.remove('is-opening'); });
+      }
+      var a = d.animate([{ height: startH + 'px' }, { height: endH + 'px' }], { duration: FAQ_MS, easing: EASE_INOUT });
+      d.__vmAnim = a;
+      a.onfinish = function () {
+        d.__vmAnim = null;
+        if (!wantOpen) { d.open = false; d.classList.remove('is-closing'); }
+        d.style.overflow = '';
+      };
+      a.oncancel = function () { d.style.overflow = ''; };
+    }
+    items.forEach(function (d) {
+      var sum = d.querySelector('summary');
+      if (!sum) return;
       sum.addEventListener('click', function (e) {
-        if (reduceMQ.matches) return; // native toggle, no animation
         e.preventDefault();
-        var startH = d.getBoundingClientRect().height;
-        var closing = d.open && !d.classList.contains('is-closing');
-        if (anim) { anim.cancel(); anim = null; }
-        d.style.overflow = 'hidden';
-        var endH;
-        if (closing) {
-          d.classList.add('is-closing');
-          endH = sumBoxHeight(d, sum);
-        } else {
-          d.classList.remove('is-closing');
-          d.open = true;
-          endH = d.getBoundingClientRect().height;
+        var opening = !(d.open && !d.classList.contains('is-closing'));
+        var g = d.getAttribute('data-faq-group');
+        if (opening && g) {
+          items.forEach(function (o) { if (o !== d && o.getAttribute('data-faq-group') === g) toggle(o, false); });
         }
-        anim = d.animate([{ height: startH + 'px' }, { height: endH + 'px' }], { duration: 420, easing: 'cubic-bezier(.25,0,.2,1)' });
-        anim.onfinish = function () {
-          anim = null;
-          if (closing) { d.open = false; d.classList.remove('is-closing'); }
-          d.style.overflow = '';
-        };
-        anim.oncancel = function () { d.style.overflow = ''; };
+        toggle(d, opening);
       });
     });
   }
-  function sumBoxHeight(d, sum) {
-    // height the <details> will have when closed: summary + details padding/border
-    var cs = getComputedStyle(d);
-    var extra = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce(function (a, k) { return a + num(cs[k], 0); }, 0);
-    var sm = getComputedStyle(sum);
-    return sum.getBoundingClientRect().height + num(sm.marginTop, 0) + num(sm.marginBottom, 0) + extra;
+
+  /* ---------- header ---------- */
+  function initHeader() {
+    var hs = $all('.f-header');
+    if (!hs.length) return;
+    var on = null, ticking = false;
+    function update() {
+      ticking = false;
+      var s = (window.pageYOffset || root.scrollTop) > 10;
+      if (s === on) return;
+      on = s;
+      hs.forEach(function (h) { h.classList.toggle('is-scrolled', s); });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
   }
 
   function init() {
-    try { initReveals(); } catch (e) { root.classList.remove('motion-ready'); }
-    [initMarquee, initServices, initSteps, initCases, initFaq].forEach(function (fn) {
-      try { fn(); } catch (e) { if (window.console) console.warn('[motion]', e); }
+    [initHeader, initReveals, initCounts, initLetter, initTilt, initFaq].forEach(function (fn) {
+      try { fn(); } catch (e) {
+        warn(e);
+        if (fn === initReveals) root.classList.remove('motion-ready'); // show everything rather than leave it hidden
+      }
     });
   }
 
