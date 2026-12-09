@@ -359,13 +359,13 @@ h1 em, h2 em, h3 em, h4 em, .h-serif {
   padding: 32px 0 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--lb-head);
-  font-size: clamp(116px, 27vw, 400px);
+  font-size: clamp(100px, 38vw, 568px);
   line-height: 0.8;
   font-weight: 400;
   letter-spacing: -0.065em;
   color: #1F2123;
   white-space: nowrap;
-  text-align: center;
+  text-align: left;
   user-select: none;
   overflow: hidden;
 }
@@ -1335,7 +1335,7 @@ a.blog-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(24
   .vsl-player__poster { gap: 14px; }
 }
 @media (max-width: 560px) {
-  .vsl-page .lb-footer { margin-bottom: 76px; }
+  .vsl-page:has(.vsl-sticky-cta) .lb-footer { margin-bottom: 76px; }
   .eyebrow-pill, .eyebrow, .onboard-hero__kicker { max-width: 100%; font-size: 12.5px; line-height: 18px; letter-spacing: -0.01em; }
 }
 @media (max-width: 420px) {
@@ -1348,3 +1348,4 @@ a.blog-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(24
 @media (prefers-reduced-motion: reduce) {
   .lb-btn, .btn, .cs-card, .blog-card, .lb-burger span { transition: none; }
 }
+@media (max-width: 900px) { .lb-footer__word { font-size: 35vw; } }

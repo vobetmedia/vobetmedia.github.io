@@ -10,7 +10,7 @@
   --mo-ease-step: cubic-bezier(.15, 0, .25, 1);   /* fitted to reference step accordion (~550ms) */
   --mo-ease-slide: cubic-bezier(.65, 0, .2, 1);
   --mo-word-rise: 16px;
-  --mo-word-blur: 4px;
+  --mo-word-blur: 0px;
   --mo-rise: 40px;
 }
 

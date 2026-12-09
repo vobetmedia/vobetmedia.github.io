@@ -482,7 +482,7 @@ body.lb-page--home .lb-final + .lb-footer, body.lb-page--home .lb-footer { margi
               linear-gradient(var(--h-ink), var(--h-ink)) center / 1.5px 100% no-repeat;
   transition: transform .3s ease;
 }
-.lb-faq__item[open] summary::after { transform: rotate(45deg); }
+.lb-faq__item[open]:not(.is-closing) summary::after { transform: rotate(45deg); }
 .lb-faq__a { padding: 0 72px 24px 24px; }
 .lb-faq__a p { max-width: 680px; font-size: 16px; line-height: 24px; letter-spacing: -0.02em; color: var(--h-text); }
 .lb-faq__more { margin-top: 24px; align-self: flex-start; }
