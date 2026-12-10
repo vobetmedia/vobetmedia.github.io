@@ -1,0 +1,60 @@
+/* Vobet AI motion layer. Pairs with /motion.js.
+   Every hidden start state is scoped under html.motion-ready (added by motion.js, never with
+   reduced motion), so the page is complete without JS. The entrance animations themselves run
+   through the Web Animations API on opacity / translate / filter, so the only rules here are
+   the start states, the FAQ and header states, and a few low-specificity (:where) defaults
+   that theme.css / home.css can override freely. */
+
+/* ---------- start states (only until the element is revealed) ---------- */
+html.motion-ready [data-reveal]:not(.is-in),
+html.motion-ready [data-reveal-stagger] > :not(.is-in),
+html.motion-ready [data-words]:not(.is-in),
+html.motion-ready [data-lines]:not(.is-in) {
+  opacity: 0;
+}
+
+/* split words: inline-block so they can move; spaces stay as text so wrapping is unchanged */
+.mw { display: inline-block; }
+
+/* ---------- [data-count] ---------- */
+/* motion.js locks the width while counting, nothing to style here */
+
+/* ---------- [data-letter] ---------- */
+/* opacity is set inline from the scroll position; no transition so it tracks the scroll 1:1 */
+html.has-letter [data-letter] :is(p, li) { will-change: opacity; }
+
+/* ---------- details.f-faq__item ---------- */
+/* the "+" icon (summary::after or .f-faq__icon) turns into an "x"; same curve as the height */
+:where(.f-faq__item) > summary::after,
+:where(.f-faq__item) .f-faq__icon {
+  transition: transform .3s cubic-bezier(.65, 0, .35, 1), color .3s cubic-bezier(.65, 0, .35, 1);
+}
+:where(.f-faq__item[open]:not(.is-closing)) > summary::after,
+:where(.f-faq__item[open]:not(.is-closing)) .f-faq__icon { transform: rotate(45deg); }
+/* answer fades in after the box starts opening, fades out first when closing */
+.f-faq__item > :not(summary) { transition: opacity .3s ease .08s; }
+.f-faq__item.is-opening > :not(summary),
+.f-faq__item.is-closing > :not(summary) { opacity: 0; transition-delay: 0s; }
+
+/* ---------- .f-header ---------- */
+:where(.f-header) {
+  transition: background-color .3s ease, border-color .3s ease, -webkit-backdrop-filter .3s ease, backdrop-filter .3s ease;
+}
+:where(.f-header.is-scrolled) {
+  background-color: rgba(24, 23, 21, .78);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* ---------- reduced motion: final states, no animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-reveal],
+  html.motion-ready [data-reveal-stagger] > *,
+  html.motion-ready [data-words],
+  html.motion-ready [data-lines],
+  [data-letter] :is(p, li) { opacity: 1 !important; }
+  .f-faq__item > summary::after,
+  .f-faq__item .f-faq__icon,
+  .f-faq__item > :not(summary),
+  .f-header { transition: none !important; }
+}
