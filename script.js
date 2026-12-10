@@ -1,5 +1,5 @@
 // Home page: always land at the very top on load (no restored/anchored scroll offset on mobile)
-if (document.querySelector('.hero, .lb-hero') && !location.hash) {
+if (document.querySelector('.hero') && !location.hash) {
   try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
   const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   toTop();
@@ -23,16 +23,10 @@ try {
 const burger = document.getElementById('navBurger');
 const navLinks = document.getElementById('navLinks');
 if (burger && navLinks) {
-  const setOpen = (open) => {
-    navLinks.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  };
-  burger.addEventListener('click', () => setOpen(!navLinks.classList.contains('open')));
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => setOpen(false))
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
   );
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navLinks.classList.contains('open')) { setOpen(false); burger.focus(); } });
 }
 
 // URL fields: accept "aimax.work" without forcing the user to type "https://"
@@ -132,7 +126,7 @@ if (navWrap) {
 })();
 
 // The Agency Backend (/tab): inline Cal.com booking (cal.com/kartiksh/audit), loaded when the
-// section comes near the viewport, themed to the site palette (light card on the light band).
+// section comes near the viewport, themed to the Vobet Media palette.
 (() => {
   const el = document.getElementById('partnerCal');
   if (!el) return;
@@ -140,8 +134,8 @@ if (navWrap) {
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
     Cal("init", "audit", { origin: "https://app.cal.com" });
     el.innerHTML = '';
-    Cal.ns.audit("inline", { elementOrSelector: "#partnerCal", calLink: el.dataset.calLink, config: { layout: 'month_view', theme: 'light', 'metadata[source]': 'agency_backend' } });
-    Cal.ns.audit("ui", { theme: 'light', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#181715', 'cal-brand-emphasis': '#2A2825', 'cal-brand-text': '#EFECE8', 'cal-bg': '#ffffff', 'cal-bg-emphasis': '#EFECE8', 'cal-bg-muted': '#F5F2EF', 'cal-bg-subtle': '#F5F2EF', 'cal-border': 'rgba(26,25,23,0.12)', 'cal-border-subtle': 'rgba(26,25,23,0.08)', 'cal-text': '#1A1917', 'cal-text-emphasis': '#1A1917', 'cal-text-muted': '#5C5A54', 'cal-text-subtle': '#7A7770' } } });
+    Cal.ns.audit("inline", { elementOrSelector: "#partnerCal", calLink: el.dataset.calLink, config: { layout: 'month_view', theme: 'dark', 'metadata[source]': 'agency_backend' } });
+    Cal.ns.audit("ui", { theme: 'dark', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { dark: { 'cal-brand': '#ff4533', 'cal-brand-emphasis': '#ff220e', 'cal-brand-text': '#ffffff', 'cal-bg': '#0d0d0d', 'cal-bg-emphasis': '#171717', 'cal-bg-muted': '#0a0a0a', 'cal-bg-subtle': '#111111', 'cal-border': 'rgba(255,255,255,0.1)', 'cal-border-subtle': 'rgba(255,255,255,0.08)', 'cal-text': '#ffffff', 'cal-text-emphasis': '#ffffff', 'cal-text-muted': 'rgba(255,255,255,0.56)', 'cal-text-subtle': 'rgba(255,255,255,0.56)' } } });
   };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });

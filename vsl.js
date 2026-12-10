@@ -187,10 +187,10 @@
 
     const embed = document.getElementById('calEmbed');
     embed.innerHTML = '';
-    const config = { layout: 'month_view', theme: 'light', name: answers.name, email: answers.email, 'metadata[source]': source };
+    const config = { layout: 'month_view', theme: 'dark', name: answers.name, email: answers.email, 'metadata[source]': source };
     if (leadId) config['metadata[leadId]'] = leadId;
     Cal.ns.strategycall("inline", { elementOrSelector: "#calEmbed", config: config, calLink: CAL_LINK });
-    Cal.ns.strategycall("ui", { theme: 'light', hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { light: { 'cal-brand': '#181715', 'cal-brand-text': '#EFECE8', 'cal-text': '#1A1917', 'cal-text-muted': '#5C5A54' } } });
+    Cal.ns.strategycall("ui", { theme: 'dark', hideEventTypeDetails: false, layout: "month_view" });
     Cal.ns.strategycall("on", {
       action: "bookingSuccessfulV2",
       callback: (e) => {
