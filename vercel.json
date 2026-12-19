@@ -139,6 +139,21 @@
       "source": "/blog/ai-automation-for-d2c-and-b2b-brands.html",
       "destination": "/blog/ai-automation-for-b2b-and-service-businesses.html",
       "permanent": true
+    },
+    {
+      "source": "/case-study-western-roof-tiling.html",
+      "destination": "/case-studies.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-study-harper-tree-services.html",
+      "destination": "/case-studies.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-study-a-pair-of-hands.html",
+      "destination": "/case-studies.html",
+      "permanent": true
     }
   ],
   "rewrites": [

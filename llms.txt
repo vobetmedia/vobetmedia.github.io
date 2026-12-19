@@ -1,22 +1,22 @@
 # Vobet Media
 
-> Booked sales calls for agencies, on a pay-per-call basis. Vobet Media books qualified sales calls into agencies' calendars with the GRAVITY System, its cold email outbound system. Agencies pay only per qualified call that shows up, with no setup fee and no warm-up fee.
+> Booked sales calls for B2B firms, mainly agencies, coaches and consultants, on a pay-per-call basis. Vobet Media books qualified sales calls into clients' calendars with the GRAVITY System, its cold email outbound system. Clients pay only per qualified call that shows up, with no setup fee and no warm-up fee.
 
 Site: https://vobetmedia.com/ · Contact: hello@vobetmedia.com
 
 ## Key facts
 - Founder: Kartik Sharma, 17, four years in digital marketing.
-- Offer: pay-per-call appointment setting for agencies. Billed only per qualified sales call that shows up; no setup fee, no warm-up fee; the price per call is agreed on the first call.
-- Qualified call: matches the ideal client profile agreed with the agency on the first call, and the prospect turns up.
-- The GRAVITY System: cold email outbound run end to end by Vobet Media (verified ideal-client lists, personalised email sequences, Vobet Media's own sending infrastructure warmed up at its cost, replies handled and calls booked into the agency's calendar with reminders).
-- Track record: past paid lead generation for service businesses, published as real Meta Ads Manager screenshots:
-  - Western Roof Tiling: 133 Meta lead-form leads on $3,350.79 of spend (blended $25.19; best campaign 102 leads at $21.44).
-  - Harper Tree Services: 55 leads at £3.68 each on £202.32 of spend, Sep 10 – Oct 22, 2026.
-  - A Pair of Hands: 126 leads at $29.24 each on $3,684.28 of spend, May 7 – Sep 6, 2026.
+- Offer: pay-per-call appointment setting for agencies, coaches and consultants. Billed only per qualified sales call that shows up; no setup fee, no warm-up fee; the price per call is agreed on the first call.
+- Qualified call: matches the ideal client profile agreed with the client on the first call, and the prospect turns up.
+- The GRAVITY System: cold email outbound run end to end by Vobet Media (verified ideal-client lists, personalised email sequences, Vobet Media's own sending infrastructure warmed up at its cost, replies handled and calls booked into the client's calendar with reminders).
+- Case studies (client names withheld; full one-page reports published):
+  - Healthcare M&A advisory firm: 70 booked meetings with owners of care agencies in 8 weeks, cold email only, paid on results with no setup fee.
+  - Cold email agency: 940 positive replies in 100 days from 826,368 emails to 472,337 prospects (7,882 replies, 1.81% reply rate; 11.93% of replies positive).
+  - Growth-systems agency: 127 positive replies across five markets from about 490,000 emails; roofing (1 in 690 emails) and agencies (1 in 840) far outperformed the other three markets (1 in 13,500).
 
 ## Pages
-- [Home](https://vobetmedia.com/): the pay-per-call offer, the GRAVITY System, track record, founder, FAQ
-- [Case studies](https://vobetmedia.com/case-studies.html): [Western Roof Tiling](https://vobetmedia.com/case-study-western-roof-tiling.html), [Harper Tree Services](https://vobetmedia.com/case-study-harper-tree-services.html), [A Pair of Hands](https://vobetmedia.com/case-study-a-pair-of-hands.html)
+- [Home](https://vobetmedia.com/): the pay-per-call offer, the GRAVITY System, results, founder, FAQ
+- [Case studies](https://vobetmedia.com/case-studies.html): [Healthcare M&A advisory: 70 booked meetings](https://vobetmedia.com/case-study-healthcare-ma-advisory.html), [Cold email agency: 940 positive replies](https://vobetmedia.com/case-study-cold-email-agency.html), [Growth-systems agency: 127 positive replies](https://vobetmedia.com/case-study-growth-systems-agency.html)
 - [Articles](https://vobetmedia.com/blog.html)
 - [The Agency Backend](https://vobetmedia.com/tab): white-label websites, SEO, AEO, Google Ads and Meta Ads fulfillment for marketing agencies (the whole delivery side of the agency), delivered under the agency's brand with white-label reporting
 - [FAQ](https://vobetmedia.com/faq.html): short answers on pay per call, the GRAVITY System, qualified calls, pricing, results and reporting
@@ -45,12 +45,12 @@ Site: https://vobetmedia.com/ · Contact: hello@vobetmedia.com
 - [The Vobet Media Story](https://vobetmedia.com/blog/the-vobet-media-story.html): Vobet Media is a growth partner for B2B and service businesses, founded by Kartik Sharma. It joins up paid ads, email and SMS, B2B lead generation and AI automation into one system, runs everything in accounts the client owns, and shows results as unedited ad-account screenshots.
 
 ## Answers to common questions
-- **What does Vobet Media do?** Books qualified sales calls for agencies with the GRAVITY System, a cold email outbound system.
+- **What does Vobet Media do?** Books qualified sales calls for agencies, coaches and consultants with the GRAVITY System, a cold email outbound system.
 - **How is it priced?** Per qualified call that shows up. No setup fee, no warm-up fee. The price per call is agreed on the first call.
-- **What counts as a qualified call?** One that matches the ideal client profile agreed with the agency on the first call, where the prospect turns up.
+- **What counts as a qualified call?** One that matches the ideal client profile agreed with the client on the first call, where the prospect turns up.
 - **What is the GRAVITY System?** Vobet Media's cold email outbound: verified lists, personalised sequences, its own sending infrastructure, and replies handled until calls are booked.
-- **Who is it for?** Agencies that win clients on a sales call. Agencies can also use The Agency Backend, Vobet Media's white-label websites, SEO, AEO, Google Ads and Meta Ads fulfillment.
-- **Are past results verifiable?** Yes. Case studies publish the actual Meta Ads Manager screenshots, not summaries.
+- **Who is it for?** B2B firms that win clients on a sales call, mainly agencies, coaches and consultants. Agencies can also use The Agency Backend, Vobet Media's white-label websites, SEO, AEO, Google Ads and Meta Ads fulfillment.
+- **Are results verifiable?** Yes. Each case study publishes the full one-page report, with the sending-platform screenshot where there is one.
 
 ## Sitemap
 https://vobetmedia.com/sitemap.xml
