@@ -2742,3 +2742,6 @@ a.blog-card:hover {
 .gravity-steps { display: flex; flex-wrap: wrap; justify-content: center; }
 .gravity-steps .process__step { flex: 0 1 340px; }
 @media (max-width: 720px) { .gravity-card { margin-top: 28px; } .gravity-steps .process__step { flex-basis: 100%; } }
+.gravity-hero .hero__sub { color: rgba(255,255,255,.86); }
+@media (max-width: 720px) { .gravity-hero h1 { font-size: 36px; line-height: 42px; letter-spacing: -1.4px; } }
+@media (max-width: 380px) { .gravity-hero h1 { font-size: 33px; line-height: 39px; } }
