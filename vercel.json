@@ -159,6 +159,11 @@
       "source": "/gravity.html",
       "destination": "/gravity",
       "permanent": true
+    },
+    {
+      "source": "/gravity-system.html",
+      "destination": "/gravity-system",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -169,6 +174,10 @@
     {
       "source": "/gravity",
       "destination": "/gravity.html"
+    },
+    {
+      "source": "/gravity-system",
+      "destination": "/gravity-system.html"
     }
   ]
 }

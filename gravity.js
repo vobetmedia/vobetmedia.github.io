@@ -1,25 +1,23 @@
-// /gravity: "Get more info" → name, email, LinkedIn → system details + Cal.com booking.
-// Each lead is emailed to kartik@vobetmedia.com (FormSubmit) and copied to the CRM.
+// GRAVITY funnel. /gravity collects name, email and LinkedIn, then opens /gravity-system.
+// /gravity-system sends the lead (email to kartik@vobetmedia.com via FormSubmit, plus the CRM)
+// in the background and shows the system details with the Cal.com calendar.
 (() => {
-  const form = document.getElementById('gravityForm');
-  if (!form) return;
   const $ = (id) => document.getElementById(id);
+  const DETAILS = '/gravity-system';
   const MAIL_URL = 'https://formsubmit.co/ajax/kartik@vobetmedia.com';
   const CRM_URL = 'https://ejldizwnwlqobppycirk.supabase.co/functions/v1/lead-intake/website?key=pk_f8553d026a6acb6151db355f';
   const CAL_LINK = 'kartiksh/audit';
   const SAVED = 'vm_gravity';
 
-  $('gravityOpen').addEventListener('click', (e) => {
-    e.currentTarget.setAttribute('aria-expanded', 'true');
-    $('gravityStart').hidden = true;
-    $('gravityCard').hidden = false;
-    $('gName').focus();
-  });
+  const read = (key) => {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  };
 
   // Runs in the background: keepalive lets it finish even if the visitor leaves the page.
+  // FormSubmit can take 20+ seconds to answer, so the limit is long to avoid sending twice.
   const post = (url, body) => {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 20000);
+    const timer = setTimeout(() => ctrl.abort(), 90000);
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -46,7 +44,7 @@
   const sendCrm = (lead) => post(CRM_URL, Object.assign({}, lead, { form_name: 'GRAVITY page' })).then((r) => r.ok);
 
   // Each copy (email, CRM) is kept in this browser until it is accepted, and retried:
-  // twice while the page is open, then again on the next visit.
+  // once while the page is open, then again on the next visit.
   const PENDING = 'vm_gravity_pending';
   const keep = (job) => {
     try {
@@ -65,6 +63,37 @@
     });
   };
 
+  // ── /gravity ──
+  const form = $('gravityForm');
+  if (form) {
+    $('gravityOpen').addEventListener('click', (e) => {
+      e.currentTarget.setAttribute('aria-expanded', 'true');
+      $('gravityStart').hidden = true;
+      $('gravityCard').hidden = false;
+      $('gName').focus();
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.elements._honey.value) return;
+      const lead = {
+        name: $('gName').value.trim(),
+        email: $('gEmail').value.trim(),
+        linkedin: $('gLinkedin').value.trim(),
+      };
+      const job = { lead: Object.assign({}, attribution(), lead, { page_url: location.href }), mail: true, crm: true };
+      try {
+        localStorage.setItem(SAVED, JSON.stringify(lead));
+        localStorage.setItem(PENDING, JSON.stringify(job));
+      } catch (err) {
+        deliver(job, 0); // storage blocked: send from here instead of the next page
+      }
+      location.href = DETAILS;
+    });
+    return;
+  }
+
+  // ── /gravity-system ──
+  if (!$('gravityCal')) return;
   let calLoaded = false;
   const loadCalendar = (lead) => {
     if (calLoaded) return;
@@ -75,44 +104,21 @@
     Cal.ns.gravity('inline', {
       elementOrSelector: '#gravityCal',
       calLink: CAL_LINK,
-      config: { layout: 'month_view', theme: 'dark', name: lead.name, email: lead.email, 'metadata[source]': 'gravity', 'metadata[linkedin]': lead.linkedin },
+      config: Object.assign({ layout: 'month_view', theme: 'dark', 'metadata[source]': 'gravity' }, lead && { name: lead.name, email: lead.email, 'metadata[linkedin]': lead.linkedin }),
     });
     Cal.ns.gravity('ui', { theme: 'dark', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { dark: { 'cal-brand': '#ff4533', 'cal-brand-emphasis': '#ff220e', 'cal-brand-text': '#ffffff', 'cal-bg': '#0d0d0d', 'cal-bg-emphasis': '#171717', 'cal-bg-muted': '#0a0a0a', 'cal-bg-subtle': '#111111' } } });
   };
 
-  const unlock = (lead, move) => {
-    $('gravityStart').hidden = false;
-    $('gravityStart').innerHTML = '<a href="#book" class="btn btn--primary btn--lg">Book your call</a><a href="#system" class="btn btn--ghost btn--lg">See the system</a>';
-    $('gravityCard').hidden = true;
-    $('gravityDetails').hidden = false;
-    loadCalendar(lead);
-    if (move) {
-      $('gravityTitle').focus({ preventScroll: true });
-      $('system').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }
-  };
+  const lead = read(SAVED);
+  if (lead && lead.name) $('gsHello').textContent = 'Here it is, ' + lead.name.split(/\s+/)[0];
+  const job = read(PENDING);
+  if (job && job.lead) deliver(job, 1);
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (form.elements._honey.value) return;
-    const lead = {
-      name: $('gName').value.trim(),
-      email: $('gEmail').value.trim(),
-      linkedin: $('gLinkedin').value.trim(),
-    };
-    try { sessionStorage.setItem(SAVED, JSON.stringify(lead)); } catch (err) { /* best effort */ }
-    deliver({ lead: Object.assign({}, attribution(), lead, { page_url: location.href }), mail: true, crm: true }, 2);
-    unlock(lead, true);
-  });
-
-  // Refreshing the page in the same tab keeps the details open.
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(SAVED) || 'null');
-    if (saved && saved.email) unlock(saved, false);
-  } catch (e) { /* ignore */ }
-
-  try {
-    const job = JSON.parse(localStorage.getItem(PENDING) || 'null');
-    if (job && job.lead) deliver(job, 0);
-  } catch (e) { /* ignore */ }
+  const el = $('gravityCal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((en) => {
+      if (en.some((x) => x.isIntersecting)) { io.disconnect(); loadCalendar(lead); }
+    }, { rootMargin: '900px 0px' });
+    io.observe(el);
+  } else loadCalendar(lead);
 })();
