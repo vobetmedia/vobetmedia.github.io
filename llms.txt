@@ -17,6 +17,7 @@ Site: https://vobetmedia.com/ · Contact: hello@vobetmedia.com
 ## Pages
 - [Home](https://vobetmedia.com/): the pay-per-call offer, the GRAVITY System, results, founder, FAQ
 - [Case studies](https://vobetmedia.com/case-studies.html): [Healthcare M&A advisory: 70 booked meetings](https://vobetmedia.com/case-study-healthcare-ma-advisory.html), [Cold email agency: 940 positive replies](https://vobetmedia.com/case-study-cold-email-agency.html), [Growth-systems agency: 127 positive replies](https://vobetmedia.com/case-study-growth-systems-agency.html)
+- [The GRAVITY System](https://vobetmedia.com/gravity): the cold email infrastructure and AI system behind the booked calls; no retainer, no setup fee, pay per booked call that shows up
 - [Articles](https://vobetmedia.com/blog.html)
 - [The Agency Backend](https://vobetmedia.com/tab): white-label websites, SEO, AEO, Google Ads and Meta Ads fulfillment for marketing agencies (the whole delivery side of the agency), delivered under the agency's brand with white-label reporting
 - [FAQ](https://vobetmedia.com/faq.html): short answers on pay per call, the GRAVITY System, qualified calls, pricing, results and reporting

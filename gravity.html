@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The GRAVITY System | Vobet Media</title>
+  <meta name="description" content="Get the info on GRAVITY, the email infrastructure and AI system we used to book 500+ sales calls. No retainer, no setup fee: pay per booked call that shows up." />
+  <link rel="canonical" href="https://vobetmedia.com/gravity" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Vobet Media" />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vobet Media" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://vobetmedia.com/gravity" />
+  <meta property="og:title" content="The GRAVITY System | Vobet Media" />
+  <meta property="og:description" content="Get the info on GRAVITY, the email infrastructure and AI system we used to book 500+ sales calls. No retainer, no setup fee: pay per booked call that shows up." />
+  <meta property="og:image" content="https://vobetmedia.com/assets/og-vobet-media.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Vobet Media — qualified sales calls for B2B companies, pay per call" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The GRAVITY System | Vobet Media" />
+  <meta name="twitter:description" content="Get the info on GRAVITY, the email infrastructure and AI system we used to book 500+ sales calls. No retainer, no setup fee: pay per booked call that shows up." />
+  <meta name="twitter:image" content="https://vobetmedia.com/assets/og-vobet-media.png" />
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/satoshi-500.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic.woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261222a" />
+</head>
+<body>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav-wrap">
+    <nav class="nav" data-appear>
+      <a href="index.html" class="nav__logo" aria-label="Vobet Media — home"><span class="nav__logo-mark" aria-hidden="true"><svg viewBox="352 352 386 386" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M387 387 545 685 703 387" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav__logo-text"><span class="nav__logo-name">Vobet</span><span class="nav__logo-sub">Media</span></span></a>
+      <div class="nav__links" id="navLinks">
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#results">Results</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="blog.html">Articles</a>
+        <a href="/tab">The Agency Backend</a>
+      </div>
+      <div class="nav__cta">
+        <a href="book.html" class="btn btn--primary">Book a call</a>
+      </div>
+      <button class="nav__burger" id="navBurger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ══════════ HERO + FORM ══════════ -->
+    <section class="hero gravity-hero">
+      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container hero__inner">
+        <div class="hero__kicker"><span>The GRAVITY System</span></div>
+        <h1>The system we used to book <em>500+ calls.</em></h1>
+        <p class="hero__sub">A full email infrastructure and AI system that books sales calls for B2B companies.</p>
+        <div class="hero__actions" id="gravityStart">
+          <button type="button" class="btn btn--primary btn--lg" id="gravityOpen" aria-controls="gravityCard" aria-expanded="false">Get more info</button>
+        </div>
+        <div class="quiz gravity-card" id="gravityCard" hidden>
+          <h2>Get the full details</h2>
+          <p>The full system opens on this page.</p>
+          <form class="quiz__form" id="gravityForm" action="https://formsubmit.co/kartik@vobetmedia.com" method="POST">
+            <label for="gName">Name</label>
+            <input type="text" id="gName" name="name" autocomplete="name" maxlength="120" required />
+            <label for="gEmail">Work email</label>
+            <input type="email" id="gEmail" name="email" autocomplete="email" maxlength="200" required />
+            <label for="gLinkedin">LinkedIn profile</label>
+            <input type="text" id="gLinkedin" name="linkedin" placeholder="linkedin.com/in/yourname" autocapitalize="none" spellcheck="false" maxlength="200" required />
+            <input type="text" name="_honey" class="gravity-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn btn--primary btn--lg btn--block">Show me the system</button>
+            <p class="gravity-error" id="gravityError" role="alert" hidden>That didn’t send. Check your connection and try again, or email <a href="mailto:kartik@vobetmedia.com">kartik@vobetmedia.com</a>.</p>
+            <p class="gravity-note">We use this to contact you about GRAVITY. <a href="privacy-policy.html">Privacy Policy</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ UNLOCKED AFTER THE FORM ══════════ -->
+    <div id="gravityDetails" hidden>
+      <section class="section" id="system">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="gravityTitle" tabindex="-1">A full system, built to book <em>you</em> calls.</h2>
+            <p>We built GRAVITY and we run it for you, from the first list to the booked call. You just take the calls.</p>
+          </div>
+          <div class="process gravity-steps">
+          <div class="process__step">
+            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><path d="M34 34l12 12"/><path class="accent" d="M18 24h12M24 18v12"/></svg></div>
+            <h3>Ideal client</h3>
+            <p>We agree who you want to talk to: industry, company size and the decision-maker’s role.</p>
+            <ul><li>Agreed with you first</li><li>Only matching calls count</li></ul>
+          </div>
+          <div class="process__step">
+            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="40" height="32" rx="4"/><path d="M8 22h40"/><circle class="accent" cx="16" cy="17" r="1.5"/><path d="M16 30h14M16 36h20"/></svg></div>
+            <h3>Verified lists</h3>
+            <p>We find the companies that match and verify the decision-makers inside them.</p>
+            <ul><li>Decision-makers only</li><li>Checked before sending</li></ul>
+          </div>
+          <div class="process__step">
+            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8c8 6 12 14 12 24l-6 6H22l-6-6c0-10 4-18 12-24z"/><circle class="accent" cx="28" cy="24" r="4"/><path d="M22 38l-4 10M34 38l4 10"/></svg></div>
+            <h3>Email infrastructure</h3>
+            <p>Dedicated domains and inboxes, warmed up and monitored on our side. Your main domain is never used.</p>
+            <ul><li>Domains and inboxes</li><li>Warm-up and monitoring</li></ul>
+          </div>
+          <div class="process__step">
+            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h36v22H24l-10 8v-8h-4z"/><path class="accent" d="M20 25h16"/></svg></div>
+            <h3>AI system</h3>
+            <p>AI helps personalise each email and sort the replies, so interested buyers are picked up quickly.</p>
+            <ul><li>Personalised emails</li><li>Replies sorted</li></ul>
+          </div>
+          <div class="process__step">
+            <div class="process__icon" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 44h40"/><path d="M12 36l10-10 8 6 14-16"/><path class="accent" d="M36 16h8v8"/></svg></div>
+            <h3>Booked calls</h3>
+            <p>We answer the replies and book interested decision-makers onto your calendar, with reminders so they show up.</p>
+            <ul><li>On your calendar</li><li>Reminders before each call</li></ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <h2>No retainer. No <em>setup fee.</em></h2>
+            <p>You pay per booked call with a decision-maker who shows up. If they don’t show up, you don’t pay for that call.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="book">
+        <div class="container">
+          <div class="section-head">
+            <h2>Book your <em>call.</em></h2>
+            <p>Pick a time. We’ll go through your ideal client and what a call would cost.</p>
+          </div>
+          <div class="partner-cal" id="gravityCal" aria-live="polite"><p class="partner-cal__hint">Loading available times…</p></div>
+          <p class="partner-cal__fallback">Calendar not loading? <a href="https://cal.com/kartiksh/audit" target="_blank" rel="noopener">Book on Cal.com →</a></p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo" aria-label="Vobet Media — home"><span class="nav__logo-mark" aria-hidden="true"><svg viewBox="352 352 386 386" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M387 387 545 685 703 387" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M481 385 545 520 609 385" stroke="#ff4636" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav__logo-text"><span class="nav__logo-name">Vobet</span><span class="nav__logo-sub">Media</span></span></a>
+        <p>We book qualified sales calls on your calendar, fully on a pay-per-call basis. No setup fee, no warm-up fee.</p>
+        <p class="footer__contact">
+          <a href="mailto:hello@vobetmedia.com">hello@vobetmedia.com</a>
+        </p>
+      </div>
+      <div class="footer__col">
+        <h4>Pages</h4>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#results">Results</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="blog.html">Articles</a>
+        <a href="faq.html">FAQ</a>
+        <a href="/tab">The Agency Backend</a>
+      </div>
+      <div class="footer__col">
+        <h4>Work with us</h4>
+        <a href="book.html">Book a call</a>
+        <a href="onboarding/">Client Onboarding</a>
+        <a href="training.html">Free Training</a>
+      </div>
+      <div class="footer__col">
+        <h4>Information</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="sitemap.html">Sitemap</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Vobet Media. Qualified sales calls for B2B companies, pay per call.</span>
+      <div>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="sitemap.html">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261222a"></script>
+  <script src="gravity.js?v=20261222a"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://vobetmedia.com/gravity#webpage",
+  "url": "https://vobetmedia.com/gravity",
+  "name": "The GRAVITY System | Vobet Media",
+  "description": "Get the info on GRAVITY, the email infrastructure and AI system we used to book 500+ sales calls. No retainer, no setup fee: pay per booked call that shows up.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://vobetmedia.com/#website"
+  },
+  "publisher": {
+    "@id": "https://vobetmedia.com/#organization"
+  }
+}
+  </script>
+</body>
+</html>

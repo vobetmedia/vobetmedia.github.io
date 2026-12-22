@@ -154,12 +154,21 @@
       "source": "/case-study-a-pair-of-hands.html",
       "destination": "/case-studies.html",
       "permanent": true
+    },
+    {
+      "source": "/gravity.html",
+      "destination": "/gravity",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/tab",
       "destination": "/tab.html"
+    },
+    {
+      "source": "/gravity",
+      "destination": "/gravity.html"
     }
   ]
 }
