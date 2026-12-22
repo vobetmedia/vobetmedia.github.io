@@ -2721,3 +2721,24 @@ a.blog-card:hover {
 .cs-notes strong { color: var(--green); }
 .cs-card__shot img { object-fit: cover; object-position: top; }
 @media (max-width: 620px) { .ad-table--two th[scope="row"] { white-space: normal; } }
+
+/* ── /gravity ─────────────────────────────── */
+.gravity-hero [hidden], #gravityDetails[hidden] { display: none; }
+.gravity-card { width: 100%; max-width: 480px; margin-top: 8px; text-align: left; }
+.gravity-card h2 { font-size: 26px; line-height: 32px; letter-spacing: -0.6px; }
+.gravity-card > p { margin: 8px 0 24px; font-size: 15px; color: var(--muted); }
+.gravity-card label { margin-bottom: -6px; font-size: 14px; font-weight: 500; }
+.gravity-card input { width: 100%; font-size: 16px; }
+.gravity-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gravity-card .gravity-honey { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.gravity-note, .gravity-error { font-size: 13.5px; line-height: 1.5; }
+.gravity-note { color: var(--muted); }
+.gravity-error { color: #ff8a7d; }
+.gravity-note a, .gravity-error a { text-decoration: underline; text-underline-offset: 3px; }
+#gravityTitle:focus { outline: none; }
+#gravityDetails .process__step h3 { font-size: 28px; line-height: 32px; letter-spacing: -0.56px; }
+#system, #book { scroll-margin-top: 60px; }
+.gravity-card.quiz input { background: #171717; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.gravity-steps { display: flex; flex-wrap: wrap; justify-content: center; }
+.gravity-steps .process__step { flex: 0 1 340px; }
+@media (max-width: 720px) { .gravity-card { margin-top: 28px; } .gravity-steps .process__step { flex-basis: 100%; } }
