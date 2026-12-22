@@ -2731,10 +2731,9 @@ a.blog-card:hover {
 .gravity-card input { width: 100%; font-size: 16px; }
 .gravity-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gravity-card .gravity-honey { position: absolute; left: -9999px; width: 1px; height: 1px; }
-.gravity-note, .gravity-error { font-size: 13.5px; line-height: 1.5; }
+.gravity-note { font-size: 13.5px; line-height: 1.5; }
 .gravity-note { color: var(--muted); }
-.gravity-error { color: #ff8a7d; }
-.gravity-note a, .gravity-error a { text-decoration: underline; text-underline-offset: 3px; }
+.gravity-note a { text-decoration: underline; text-underline-offset: 3px; }
 #gravityTitle:focus { outline: none; }
 #gravityDetails .process__step h3 { font-size: 28px; line-height: 32px; letter-spacing: -0.56px; }
 #system, #book { scroll-margin-top: 60px; }
