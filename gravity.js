@@ -16,13 +16,15 @@
     $('gName').focus();
   });
 
+  // Runs in the background: keepalive lets it finish even if the visitor leaves the page.
   const post = (url, body) => {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 10000);
+    const timer = setTimeout(() => ctrl.abort(), 20000);
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body),
+      keepalive: true,
       signal: ctrl.signal,
     })
       .then((r) => r.json().catch(() => ({})).then((data) => ({ ok: r.ok, data })))
@@ -34,21 +36,33 @@
     try { return JSON.parse(sessionStorage.getItem('vm_attr') || '{}') || {}; } catch (e) { return {}; }
   };
 
-  const send = (lead) => {
-    const attr = attribution();
-    const mail = post(MAIL_URL, Object.assign({}, attr, lead, {
-      _subject: 'New GRAVITY lead: ' + lead.name,
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: lead.email,
-      page: location.href,
-    })).then((r) => r.ok && String(r.data.success) === 'true');
-    const crm = post(CRM_URL, Object.assign({}, attr, lead, {
-      form_name: 'GRAVITY page',
-      page_url: location.href,
-    })).then((r) => r.ok);
-    // The lead is safe as soon as either copy lands.
-    return Promise.all([mail, crm]).then((r) => r.some(Boolean));
+  const sendMail = (lead) => post(MAIL_URL, Object.assign({}, lead, {
+    _subject: 'New GRAVITY lead: ' + lead.name,
+    _template: 'table',
+    _captcha: 'false',
+    _replyto: lead.email,
+  })).then((r) => r.ok && String(r.data.success) === 'true');
+
+  const sendCrm = (lead) => post(CRM_URL, Object.assign({}, lead, { form_name: 'GRAVITY page' })).then((r) => r.ok);
+
+  // Each copy (email, CRM) is kept in this browser until it is accepted, and retried:
+  // twice while the page is open, then again on the next visit.
+  const PENDING = 'vm_gravity_pending';
+  const keep = (job) => {
+    try {
+      if (job.mail || job.crm) localStorage.setItem(PENDING, JSON.stringify(job));
+      else localStorage.removeItem(PENDING);
+    } catch (e) { /* storage blocked: the open-page retries still run */ }
+  };
+  const deliver = (job, retries) => {
+    keep(job);
+    const done = (key) => (ok) => { if (ok) { job[key] = false; keep(job); } };
+    Promise.all([
+      job.mail && sendMail(job.lead).then(done('mail')),
+      job.crm && sendCrm(job.lead).then(done('crm')),
+    ]).then(() => {
+      if ((job.mail || job.crm) && retries > 0) setTimeout(() => deliver(job, retries - 1), 15000);
+    });
   };
 
   let calLoaded = false;
@@ -86,23 +100,19 @@
       email: $('gEmail').value.trim(),
       linkedin: $('gLinkedin').value.trim(),
     };
-    const btn = form.querySelector('button[type="submit"]');
-    const label = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'One moment…';
-    $('gravityError').hidden = true;
-    send(lead).then((ok) => {
-      btn.disabled = false;
-      btn.textContent = label;
-      if (!ok) { $('gravityError').hidden = false; return; }
-      try { sessionStorage.setItem(SAVED, JSON.stringify(lead)); } catch (err) { /* best effort */ }
-      unlock(lead, true);
-    });
+    try { sessionStorage.setItem(SAVED, JSON.stringify(lead)); } catch (err) { /* best effort */ }
+    deliver({ lead: Object.assign({}, attribution(), lead, { page_url: location.href }), mail: true, crm: true }, 2);
+    unlock(lead, true);
   });
 
   // Refreshing the page in the same tab keeps the details open.
   try {
     const saved = JSON.parse(sessionStorage.getItem(SAVED) || 'null');
     if (saved && saved.email) unlock(saved, false);
+  } catch (e) { /* ignore */ }
+
+  try {
+    const job = JSON.parse(localStorage.getItem(PENDING) || 'null');
+    if (job && job.lead) deliver(job, 0);
   } catch (e) { /* ignore */ }
 })();
