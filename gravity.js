@@ -1,6 +1,6 @@
 // GRAVITY funnel. /gravity collects name, email and LinkedIn, then opens /gravity-system.
 // /gravity-system sends the lead (email to kartik@vobetmedia.com via FormSubmit, plus the CRM)
-// in the background and shows the system details with the Cal.com calendar.
+// in the background, unlocks the GRAVITY files, and shows the service with the Cal.com calendar.
 (() => {
   const $ = (id) => document.getElementById(id);
   const DETAILS = '/gravity-system';
@@ -87,7 +87,7 @@
       } catch (err) {
         deliver(job, 0); // storage blocked: send from here instead of the next page
       }
-      location.href = DETAILS;
+      location.href = DETAILS + (read(SAVED) ? '' : '#files');
     });
     return;
   }
@@ -113,6 +113,15 @@
   if (lead && lead.name) $('gsHello').textContent = 'Here it is, ' + lead.name.split(/\s+/)[0];
   const job = read(PENDING);
   if (job && job.lead) deliver(job, 1);
+
+  // The files unlock once the form has been filled in. #files covers browsers that block storage.
+  if ((lead && lead.email) || location.hash === '#files') {
+    document.querySelectorAll('[data-file]').forEach((a) => {
+      a.href = a.dataset.file;
+      a.setAttribute('download', '');
+    });
+    $('gsLocked').hidden = true;
+  }
 
   const el = $('gravityCal');
   if ('IntersectionObserver' in window) {

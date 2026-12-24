@@ -72,6 +72,15 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/assets/gravity-v1/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [

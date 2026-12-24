@@ -35,7 +35,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/satoshi-500.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic.woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261222d" />
+  <link rel="stylesheet" href="styles.css?v=20261224a" />
 </head>
 <body>
 
@@ -66,11 +66,57 @@
       <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container hero__inner">
         <div class="hero__kicker"><span id="gsHello">The GRAVITY System</span></div>
-        <h1>A full system, built to <em>book you calls.</em></h1>
-        <p class="hero__sub">We build it and run it for you. You pay only when a decision-maker shows up.</p>
+        <h1>Run it yourself, or let us <em>run it for you.</em></h1>
+        <p class="hero__sub">Take the files and set it up, or pay us only for calls that show up.</p>
         <div class="hero__actions">
-          <a href="#book" class="btn btn--primary btn--lg">Book your call</a>
-          <a href="#system" class="btn btn--ghost btn--lg">See how it works</a>
+          <a href="#files" class="btn btn--primary btn--lg">Get your files</a>
+          <a href="#book" class="btn btn--ghost btn--lg">Book a call</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ FILES (links unlock after the /gravity form) ══════════ -->
+    <section class="section" id="files">
+      <div class="container">
+        <div class="section-head">
+          <h2>Run it <em>yourself.</em></h2>
+          <p>Two files turn a Claude project into your own outbound system. You approve everything before it goes out.</p>
+        </div>
+        <div class="gs-files">
+          <article class="gs-file">
+            <p class="gs-file__type">Markdown file</p>
+            <h3>GRAVITY Brain</h3>
+            <p>Upload it to a Claude project. It asks about your offer and ideal client, then works in 8 parts, from the prospect list to the weekly review.</p>
+            <a href="/gravity" class="btn btn--primary btn--lg btn--block" data-file="assets/gravity-v1/GRAVITY_Brain.md">Download the brain</a>
+          </article>
+          <article class="gs-file">
+            <p class="gs-file__type">PDF, 5 pages</p>
+            <h3>Setup guide</h3>
+            <p>Create the project, connect your tools and run your first batch, one step at a time.</p>
+            <a href="/gravity" class="btn btn--primary btn--lg btn--block" data-file="assets/gravity-v1/GRAVITY_Setup_Guide.pdf">Download the guide</a>
+            <a href="/gravity" class="gs-file__alt" data-file="assets/gravity-v1/GRAVITY_Setup_Guide.docx">Get the Word version</a>
+          </article>
+        </div>
+        <p class="gs-locked" id="gsLocked">These files are free. <a href="/gravity">Fill in the short form</a> to unlock them.</p>
+        <div class="gs-start">
+          <div>
+            <h3>How to start</h3>
+            <ol>
+              <li>Create a Claude project and upload the brain.</li>
+              <li>Connect Chrome, Sales Navigator and your email tool.</li>
+              <li>Type <kbd>start</kbd> and answer its questions.</li>
+              <li>Type <kbd>build list</kbd> to run your first batch.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>What you need</h3>
+            <ul>
+              <li>A paid Claude plan</li>
+              <li>Claude in Chrome</li>
+              <li>LinkedIn Sales Navigator</li>
+              <li>Instantly or Smartlead, with warmed-up inboxes</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -79,8 +125,8 @@
     <section class="section" id="system">
       <div class="container">
         <div class="section-head">
-          <h2>Five parts, <em>one system.</em></h2>
-          <p>From the first name on the list to the call on your calendar.</p>
+          <h2>Or we run it <em>for you.</em></h2>
+          <p>Five parts, from the first name on the list to the call on your calendar.</p>
         </div>
         <ol class="gs-flow" aria-label="Jump to a part"><li><a href="#step-1"><span>1</span>Ideal client</a></li><li><a href="#step-2"><span>2</span>Verified lists</a></li><li><a href="#step-3"><span>3</span>Email infrastructure</a></li><li><a href="#step-4"><span>4</span>AI system</a></li><li><a href="#step-5"><span>5</span>Booked calls</a></li></ol>
         <ol class="gs-rows">
@@ -239,7 +285,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261222d"></script>
-  <script src="gravity.js?v=20261222d"></script>
+  <script src="script.js?v=20261224a"></script>
+  <script src="gravity.js?v=20261224a"></script>
 </body>
 </html>
